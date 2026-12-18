@@ -15,11 +15,11 @@
 | Исполнитель | Старт | Собственная ветка | Результат |
 |---|---|---|---|
 | [01 · B](01-B-yard.md) | [Принят для 06 · #156](https://github.com/rullina/kvartal01/pull/156) | `unity/demo-01-yard` | Двор и маршрут к месту встречи, точка укрытия, окно, свет и коллизии |
-| [02 · C](02-C-niva.md) | [#148](https://github.com/rullina/kvartal01/pull/148) на проверке | `unity/demo-02-niva` | Нива, две камеры и переход к пешему вводу без второго контроллера |
-| [03 · D1](03-D1-pm.md) | [Проверить игровой режим с 04](03-D1-pm.md) | `unity/demo-03-pm` | ПМ в руках, полёт пуль, отклик материалов и доказанный сигнал контакта |
+| [02 · C](02-C-niva.md) | [Принят для 06 · #148](https://github.com/rullina/kvartal01/pull/148) | `unity/demo-02-niva` | Нива, две камеры и переход к пешему вводу без второго контроллера |
+| [03 · D1](03-D1-pm.md) | [BindGameplay проверен · #150](https://github.com/rullina/kvartal01/pull/150) | `unity/demo-03-pm` | ПМ в руках, полёт пуль, отклик материалов и доказанный сигнал контакта |
 | [04 · D2](04-D2-reactions.md) | [Модуль проверен · #157](https://github.com/rullina/kvartal01/pull/157) | `unity/demo-04-reactions` | Боец SWAT в движении, физический отклик, следы, стекло |
 | [05 · E2](05-E2-combat-audio.md) | [Принят для 06 · #159](https://github.com/rullina/kvartal01/pull/159) | `unity/demo-05-combat-audio` | ПМ, попадания, стекло, боец SWAT и исправление загрузки шести WAV |
-| [06 · F1](06-F1-build.md) | После B, C, D1, D2, E | `unity/demo-06-build` | Одна стартовая сцена, единый сброс, PR, ZIP и SHA-256 |
+| [06 · F1](06-F1-build.md) | Запуск сейчас | `unity/demo-06-build` | Одна стартовая сцена, единый сброс, PR, ZIP и SHA-256 |
 | [07 · F2](07-F2-acceptance.md) | После F1 | `unity/demo-07-qa` | Два прохода на одном ZIP, видео и журнал, отдельная оценка на целевом ПК |
 
 Владелец передаёт задания исполнителям. 00 принимает результаты. Для 06 нужны принятые коммиты и инструкции всех пяти модулей, для 07 — SHA исходников, путь к архиву, SHA-256 и инструкция. Передача отчёта сама по себе не запускает исполнителей.
@@ -81,7 +81,7 @@ Meadow Walk остаётся отдельным экспериментом.
 
 [#157](https://github.com/rullina/kvartal01/pull/157) на `9fa4ebc62aeb7e16ca494ec8bfee56b99c01c305` включает риг, окно, реакции и следы. Восстанавливать резервный снимок не нужно. На D1 `d60e5f3` прошли 23/23 теста, среди них пять D2. Две высадки, шесть контактов с бойцом, два разрушения стекла, после сброса нет осколков, следов или старых подписок. См. [журнал D2](https://github.com/rullina/kvartal01/actions/runs/50393464623/job/155477424076). В проезде Win64 боец и окно ещё не участвовали.
 
-В [#150](https://github.com/rullina/kvartal01/pull/150) на `ad81002` устранена проблема Untitled. Однако [D1Session](https://github.com/rullina/kvartal01/blob/ad810025b1d52d27e66d80f941d072fb584a40f3/unity/Kvartal01/Assets/Kvartal/DemoPistol/D1Session.cs#L68-L78) в режиме стенда пропускает только D1Target. [03](03-D1-pm.md) проверяет отдельное игровое подключение с 04. [06](06-F1-build.md) берёт согласованную пару после этого теста. [инструкция 04](https://github.com/rullina/kvartal01/blob/9fa4ebc62aeb7e16ca494ec8bfee56b99c01c305/unity/Kvartal01/Assets/Kvartal/DemoReactions/README.md).
+[Совместный тест](https://github.com/rullina/kvartal01/actions/runs/50399596339/job/155498469368) 03 и 04 прошёл два прохода с BindGameplay. Весь набор 27/28, старый тест D2RangeTests падает до Play Mode. В [#150](https://github.com/rullina/kvartal01/pull/150) на `16afc228a5a2576230066c818354b98bb0e5a29a` отдельно прошли 22/22. [06](06-F1-build.md) начинает сборку. Правка хвата и ремонт старого теста отложены до первого прототипа.
 
 ## Проверка основы A1
 
