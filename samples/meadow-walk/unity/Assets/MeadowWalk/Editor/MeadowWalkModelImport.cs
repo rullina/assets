@@ -73,10 +73,10 @@ namespace MeadowWalk.EditorTools
                 if (binary.Length != buffer.byteLength || doc.meshes.Length != 68 || doc.materials.Length != 9)
                     throw new InvalidDataException("Unexpected Meadow Walk model layout.");
 
-                string shaderName = GraphicsSettings.currentRenderPipeline == null
-                    ? "Standard" : "Universal Render Pipeline/Lit";
+                string shaderName = ShaderNameFor(GraphicsSettings.currentRenderPipeline);
                 var shader = Shader.Find(shaderName);
-                if (shader == null) throw new InvalidOperationException("Use an empty Built-in or URP 3D project.");
+                if (shader == null || !shader.isSupported)
+                    throw new InvalidOperationException("The selected render pipeline has no supported shader: " + shaderName);
                 string candidate = AssetDatabase.GenerateUniqueAssetPath("Assets/MeadowWalkImported");
                 string guid = AssetDatabase.CreateFolder("Assets", Path.GetFileName(candidate));
                 if (string.IsNullOrEmpty(guid)) throw new IOException("Cannot create a new asset folder.");
@@ -154,6 +154,18 @@ namespace MeadowWalk.EditorTools
                 if (preview.IsValid() && preview.isLoaded) EditorSceneManager.CloseScene(preview, true);
                 if (!string.IsNullOrEmpty(folder)) AssetDatabase.DeleteAsset(folder);
             }
+        }
+
+        // A URP package can be installed but inactive (for example in an HDRP
+        // project). Check the active asset, not just whether the shader exists.
+        static string ShaderNameFor(RenderPipelineAsset pipeline)
+        {
+            if (pipeline == null) return "Standard";
+            for (Type type = pipeline.GetType(); type != null; type = type.BaseType)
+                if (type.FullName == "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset")
+                    return "Universal Render Pipeline/Lit";
+            throw new InvalidOperationException("Unsupported active render pipeline: " +
+                pipeline.GetType().Name + ". Use a Built-in or URP 3D project.");
         }
 
         static GameObject Child(GameObject parent, string name)

@@ -136,9 +136,68 @@ class PreviewContracts(unittest.TestCase):
             cx = i*step - offset
             self.assertAlmostEqual(cx, x, places=5)
             self.assertAlmostEqual(amplitude*math.sin(cx*frequency), z, places=5)
-        buttons = re.findall(r'GUILayout.Button\("([^"]+)"\)\)\s*TravelTo\((\d+)f\)', self.runtime)
-        self.assertEqual([int(f) + 2 for _, f in buttons], [i for i, _, _ in STOPS])
-        self.assertIn('GUILayout.Button("Replay")', self.runtime)
+        labels = re.search(r'Labels\s*=\s*\{([^}]+)\}', self.runtime)
+        self.assertIsNotNone(labels)
+        self.assertEqual(re.findall(r'"([^"]+)"', labels.group(1)),
+                         ["Arrival", "Flower bed", "Last garden", "Replay"])
+        moves = re.findall(r'case\s+([012]):\s*TravelTo\((\d+)f\)', self.runtime)
+        self.assertEqual([(int(k), int(n)+2) for k,n in moves],
+                         [(k, i) for k, (i, _, _) in enumerate(STOPS)])
+        self.assertRegex(self.runtime, r"case\s+3:\s*Replay\(\)")
+        self.assertIn("#if ENABLE_INPUT_SYSTEM", self.runtime)
+        self.assertIn("#elif ENABLE_LEGACY_INPUT_MANAGER", self.runtime)
+
+    def test_tour_advances_and_handles_input_while_parked(self):
+        # Wiring test, not a Play Mode simulation. A no-op Pose(0f) in Update must fail.
+        compact = re.sub(r"\s+", "", self.runtime)
+        update = compact.split("voidUpdate(){", 1)[1].split("voidPose(", 1)[0]
+        self.assertLess(update.index("ReadControls();"), update.index("if(clock>=duration)return;"))
+        self.assertIn("clock=Mathf.Min(clock+Time.unscaledDeltaTime,duration);", update)
+        self.assertIn("Pose(Mathf.Lerp(start,end,Mathf.SmoothStep(0f,1f,clock/duration)))", update)
+
+    def test_landmark_in_view_after_live_window_resize(self):
+        # 3-D perspective projection of the bed centre at eye level. This does
+        # not test occlusion, picture quality or actual Unity event delivery.
+        default = float(re.search(r"camera.fieldOfView\s*=\s*([\d.]+)f", self.editor).group(1))
+        minimum = float(re.search(r"MinimumHorizontalFov\s*=\s*([\d.]+)f", self.runtime).group(1))
+        self.assertIn("HorizontalToVerticalFieldOfView(MinimumHorizontalFov, aspect)", self.runtime)
+        self.assertIn("Mathf.Max(referenceVerticalFov, needed)", self.runtime)
+        self.assertIn("void LateUpdate()", self.runtime)
+        def unit(v):
+            length = math.sqrt(sum(x*x for x in v))
+            return tuple(x/length for x in v)
+        def dot(a,b):
+            return sum(x*y for x,y in zip(a,b))
+        def cross(a,b):
+            return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+        def project(r, fov, landmark, forward, right, up):
+            depth = dot(landmark, forward)
+            self.assertGreater(depth, .05)
+            zoom = math.tan(math.radians(fov/2))
+            return dot(landmark,right)/(depth*zoom*r), dot(landmark,up)/(depth*zoom)
+        for w,h in ((1600,900),(900,1600)):
+            aspect = w/h
+            need = math.degrees(2*math.atan(math.tan(math.radians(minimum/2))/aspect))
+            vertical = max(default, need)
+            if w > h:
+                self.assertEqual(vertical, default)
+            else:
+                self.assertGreater(vertical, default)
+            for i, n, _ in STOPS:
+                with self.subTest(view=(w,h), stop=i):
+                    x,y,z = self.path[i]
+                    x0,x1,z0,z1 = bounds_xz(self.beds[n-1])
+                    bx,bz = (x0+x1)/2, (z0+z1)/2
+                    ahead = self.path[i+7]
+                    forward = unit((.55*bx+.45*ahead[0]-x,1.12-(y+EYE),.64*bz+.36*ahead[2]-z))
+                    right = unit(cross((0,1,0), forward))
+                    up = cross(forward, right)
+                    landmark = (bx-x,0,bz-z)
+                    u,v = project(aspect, vertical, landmark, forward, right, up)
+                    self.assertLess(max(abs(u), abs(v)), .90)
+                    if w < h:
+                        old_u,_ = project(aspect, default, landmark, forward, right, up)
+                        self.assertGreater(abs(old_u), 1.)  # fixed vertical lens cropped all three
 
     def test_path_and_look_at_never_degenerate(self):
         route = self.path[2:19]
