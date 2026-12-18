@@ -14,7 +14,7 @@
 
 | Исполнитель | Старт | Собственная ветка | Результат |
 |---|---|---|---|
-| [01 · B](01-B-yard.md) | Требуется работа в #144 | `unity/demo-01-yard` | Двор и маршрут к месту встречи, точка укрытия, окно, свет и коллизии |
+| [01 · B](01-B-yard.md) | [Работа идёт в #156](https://github.com/rullina/kvartal01/pull/156) | `unity/demo-01-yard` | Двор и маршрут к месту встречи, точка укрытия, окно, свет и коллизии |
 | [02 · C](02-C-niva.md) | [#148](https://github.com/rullina/kvartal01/pull/148) на проверке | `unity/demo-02-niva` | Нива, две камеры и переход к пешему вводу без второго контроллера |
 | [03 · D1](03-D1-pm.md) | Доработать #150 | `unity/demo-03-pm` | ПМ в руках, полёт пуль, отклик материалов и доказанный сигнал контакта |
 | [04 · D2](04-D2-reactions.md) | Можно начать с контакта | `unity/demo-04-reactions` | Боец SWAT в движении, физический отклик, следы, стекло |
@@ -36,11 +36,21 @@ Blender 4.3.2 отрисовал три вида с высоты 1,55 м. На �
 
 Для 06 нужен модуль DemoYard в [игровом проекте #144](https://github.com/rullina/kvartal01/pull/144), с точками Stop, FiringLine, Target, SwatStart, Cover и Pane. Нужны физические коллайдеры, демонстрация прохода к двери, места для поездки и выхода, кадры до и после в Unity. Из Meadow Walk в общую сцену ничего не переносили.
 
-### 05‑E · Упаковка шести WAV подтверждена, приёмка звука открыта
+### 05‑E · После исправления упаковщика
+
+[Передача 05‑E](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/docs/unity/reports/05-e-audio/win64-handoff.md) · [Код упаковщика](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/unity/Kvartal01/Assets/Kvartal/DemoAudio/Editor/CourtyardWin64Wavs.cs) · [Проверка журнала](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/unity/Kvartal01/Assets/Kvartal/DemoAudio/Tests~/HostChecks/verify_win64_player_log.py) · [Unity CI](https://github.com/rullina/kvartal01/actions/runs/50376967175) · [.NET](https://github.com/rullina/kvartal01/actions/runs/50376967173)
+
+**Принято по коду на `fb9c97998724360ec5fdb969d0c127884cb91a06`.** В #154 проверены сверка утверждённого NOTICE с нормализацией CRLF, полный путь к сцене и конфликт имени файла или каталога Kvartal05E без учёта регистра. Повторно вычисленный SHA‑256 NOTICE совпал с кодом. Исполнитель приложил [24 проверки упаковщика](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/docs/unity/reports/05-e-audio/win64-harden-build-checks.txt) с подставным Unity API и [10 тестов журнала](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/docs/unity/reports/05-e-audio/win64-log-checker-checks.txt). Координатор повторил 10 тестов и дополнительно проверил все 64 сочетания загрузки и подстановки WAV на синтетических журналах. Эти результаты относятся к проверяющему скрипту.
+
+**Проверка сборки на fb9c979 заблокирована.** [Обычный CI](https://github.com/rullina/kvartal01/actions/runs/50376967162) прошёл. На момент сверки все три попытки [Unity](https://github.com/rullina/kvartal01/actions/runs/50376967175/job/155420301059) и обе попытки [.NET](https://github.com/rullina/kvartal01/actions/runs/50376967173/job/155419482147) оборвались в actions/checkout при сетевой передаче Git. Unity, EditMode и Win64 на этой ревизии не запускались. После восстановления доступа раннеров к GitHub повторить упавшие задания на том же коммите. Результат `packed=6/6` ниже относится к ce2e06b.
+
+Для подтверждения загрузки нужен новый player.log нужной сборки. Анализатор сверяет состав клипов, но не проверяет SHA процесса, возраст файла или воспроизведение. [06](06-F1-build.md) проверяет SHA и запускает анализатор до удаления полного лога с раннера. [07](07-F2-acceptance.md) отдельно проверяет чистый запуск, запуск без одного WAV в копии, восстановление, два сброса и звук на Windows. Интеграция и приёмка ещё не разблокированы. Звуки ПМ, стекла, попаданий и бойца вынесены в отдельное [продолжение 05](05-E-audio.md).
+
+#### Архивная проверка #154 до исправлений · ce2e06b
 
 [Отчёт 05](https://github.com/rullina/kvartal01/pull/154#pullrequestreview-6417050932) · [Ревью](https://github.com/rullina/kvartal01/pull/154#pullrequestreview-6417038756) · [Матрица звука](https://github.com/rullina/kvartal01/blob/ce2e06b7d76d19e0c88aeace0d4b2b90c82e759e/docs/unity/reports/05-e-audio/win64-profile.md) · [Журнал Win64](https://github.com/rullina/kvartal01/actions/runs/50372964399/job/155404607841)
 
-[#144](https://github.com/rullina/kvartal01/pull/144) → [#149](https://github.com/rullina/kvartal01/pull/149) → [#151](https://github.com/rullina/kvartal01/pull/151) → [#152](https://github.com/rullina/kvartal01/pull/152) → [#154](https://github.com/rullina/kvartal01/pull/154). Код `5f80a130fcc51e3f516e71d640631168374afac5`, проверяемая вершина `ce2e06b7d76d19e0c88aeace0d4b2b90c82e759e`. Тестовый merge `5ca31651b4091f9f01627ba788defefeeeb654d6` и вершина имеют одно дерево `b3f1ab46f5baa7c0349f577b6b0b414ebd8fd6e7`. Черновик не слит.
+[#144](https://github.com/rullina/kvartal01/pull/144) → [#149](https://github.com/rullina/kvartal01/pull/149) → [#151](https://github.com/rullina/kvartal01/pull/151) → [#152](https://github.com/rullina/kvartal01/pull/152) → [#154](https://github.com/rullina/kvartal01/pull/154). Код `5f80a130fcc51e3f516e71d640631168374afac5`, проверенная на этом этапе ревизия `ce2e06b7d76d19e0c88aeace0d4b2b90c82e759e`. Тестовый merge `5ca31651b4091f9f01627ba788defefeeeb654d6` и вершина имеют одно дерево `b3f1ab46f5baa7c0349f577b6b0b414ebd8fd6e7`. Черновик не слит.
 
 | Проверка | Результат |
 |---|---|
@@ -49,11 +59,11 @@ Blender 4.3.2 отрисовал три вида с высоты 1,55 м. На �
 | Включение WAV | `05E_WIN64 packed=6/6`, `fallback=0`. Фон и шаг по асфальту остаются процедурными |
 | Загрузка и вывод | Строка `05E_WIN64_PLAYER loaded=` отсутствует в выводе. При успешном запуске [фильтр CI](https://github.com/rullina/kvartal01/blob/ce2e06b7d76d19e0c88aeace0d4b2b90c82e759e/.github/workflows/unity.yml#L265-L273) показывает из player.log только строки KV-. ALSA не нашла устройство. Выгрузка Win64 пропущена |
 
-- [05](05-E-audio.md) продолжает работу над проверкой содержимого NOTICE, резервированием имени папки без учёта регистра и событиями ПМ, попаданий, стекла и бойца. В #154 отсутствует реализация ISfxService для этих событий.
-- [06](06-F1-build.md) при интеграции сверит комплект, фактическую загрузку и автопривязку. [07](07-F2-acceptance.md) прослушает результат в Windows и отдельно проверит подстановку в копии с полным перезапуском EXE. Оба этапа ждут входов.
 - [Предыдущий отчёт #152](https://github.com/rullina/kvartal01/pull/152#pullrequestreview-6416743607) относится к `dcea78f` с 65 локальными проверками и 20/20 EditMode. Тогда WAV подключались только в редакторе. У #148 (`f43257d`) и #152 два общих файла Нивы совместились в пробном текстовом объединении. #154 их не менял. Совместная компиляция и сведение звука пока не проверены.
 
 ### Зависимость 04 от 03
+
+В [следующем прогоне #150](https://github.com/rullina/kvartal01/actions/runs/50375126143/job/155412089991) на `b44d69b1a3c308e562dc6e53c3640b9831be937a` четыре теста D1RangeTest остановились на подготовке сцены. Unity не разрешила открыть дополнительную сцену, пока открыта несохранённая Untitled. В [задание 03](03-D1-pm.md) добавлено описание сбоя для повторной проверки. Вход 04 остаётся на ранее проверенном SHA.
 
 - Отдельно проверен вход [04](04-D2-reactions.md) из [#150](https://github.com/rullina/kvartal01/pull/150) на `d60e5f3919ed865e3a801f09f0c7582e3c8d4e74`. [Журнал](https://github.com/rullina/kvartal01/actions/runs/50367020362/job/155384043832) подтверждает контакт в Unity. Этого достаточно для начала реакций и окна. [03](03-D1-pm.md) продолжает работу над обычным игровым режимом и передачей ответных выстрелов. Тестовый объект с нулевым уроном оставляет полную приёмку D1 открытой.
 
