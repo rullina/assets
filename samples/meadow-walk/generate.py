@@ -136,7 +136,7 @@ def emit(folder):
                              base64.b64encode(buf).decode("ascii"))],
                extensionsUsed=["KHR_lights_punctual"],extensions={"KHR_lights_punctual":{
                    "lights":[dict(type="directional",name="Late morning",color=[1,.94,.82],intensity=3500)]}})
-    (folder/"meadow-walk.gltf").write_text(json.dumps(doc,separators=(",",":"))+"\n",encoding="utf-8")
+    (folder/"meadow-walk.gltf").write_bytes((json.dumps(doc,separators=(",",":"))+"\n").encode("utf-8"))
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480">'
            '<title>Meadow Walk: three planted beds and a gravel promenade</title>'
            + "".join(p[2] for p in sorted(polygons)) + '</svg>\n')
