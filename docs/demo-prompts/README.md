@@ -18,7 +18,7 @@
 | [02 · C](02-C-niva.md) | [#148](https://github.com/rullina/kvartal01/pull/148) на проверке | `unity/demo-02-niva` | Нива, две камеры и переход к пешему вводу без второго контроллера |
 | [03 · D1](03-D1-pm.md) | [Проверить игровой режим с 04](03-D1-pm.md) | `unity/demo-03-pm` | ПМ в руках, полёт пуль, отклик материалов и доказанный сигнал контакта |
 | [04 · D2](04-D2-reactions.md) | [Модуль проверен · #157](https://github.com/rullina/kvartal01/pull/157) | `unity/demo-04-reactions` | Боец SWAT в движении, физический отклик, следы, стекло |
-| [05 · E2](05-E2-combat-audio.md) | [После #158](https://github.com/rullina/kvartal01/pull/158) | `unity/demo-05-combat-audio` | ПМ, попадания, стекло, боец SWAT и исправление загрузки шести WAV |
+| [05 · E2](05-E2-combat-audio.md) | [Принят для 06 · #159](https://github.com/rullina/kvartal01/pull/159) | `unity/demo-05-combat-audio` | ПМ, попадания, стекло, боец SWAT и исправление загрузки шести WAV |
 | [06 · F1](06-F1-build.md) | После B, C, D1, D2, E | `unity/demo-06-build` | Одна стартовая сцена, единый сброс, PR, ZIP и SHA-256 |
 | [07 · F2](07-F2-acceptance.md) | После F1 | `unity/demo-07-qa` | Два прохода на одном ZIP, видео и журнал, отдельная оценка на целевом ПК |
 
@@ -42,11 +42,17 @@ Blender 4.3.2 отрисовал три вида с высоты 1,55 м. На �
 
 Meadow Walk остаётся отдельным экспериментом.
 
-### 05‑E2 · Текущая задача после #158
+### 05‑E2 · Звук принят для интеграции
+
+Вход 06 — `bc22d1f3600f0ca843d8e876f6b8df8d908a2803`, [отчёт #159](https://github.com/rullina/kvartal01/pull/159), [профиль и подключение](https://github.com/rullina/kvartal01/blob/bc22d1f3600f0ca843d8e876f6b8df8d908a2803/unity/Kvartal01/Assets/Kvartal/DemoAudio/README.md), [Unity и Win64](https://github.com/rullina/kvartal01/actions/runs/50395891880/job/155485814146). Сборка на `a7ecfa0` имеет то же дерево Git. 36/36 тестов, Win64 под Wine загрузил 6/6 WAV окружения. В изолированной копии без pads.wav заменён только тормоз. Для событий доступны 7 слотов из 5 WAV и 8 синтезированных, включая ПМ и ответ SWAT. Проверка банка в Win64 проходила отдельно от боевой сцены.
+
+[06](06-F1-build.md) устанавливает сервис и связывает события с 03 и 04. Вызов контакта гильзы остаётся за 03. [07](07-F2-acceptance.md) проверяет стерео, пиковый уровень и синхронность на Windows.
+
+#### Архив · Диагностика #158 до исправления
 
 [Отдельный промпт 05‑E2](05-E2-combat-audio.md) · [Журнал Win64](https://github.com/rullina/kvartal01/actions/runs/50380966928/job/155433434049). На `b8cd5e1` сборщик зарегистрировал шесть WAV, в Wine плеер подставил резервные звуки для всех шести. В этом же этапе требуется реализовать игровой звук. Ниже сохранена история предыдущих проверок.
 
-### 05‑E · После исправления упаковщика
+#### Архив · 05‑E после исправления упаковщика
 
 [Передача 05‑E](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/docs/unity/reports/05-e-audio/win64-handoff.md) · [Код упаковщика](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/unity/Kvartal01/Assets/Kvartal/DemoAudio/Editor/CourtyardWin64Wavs.cs) · [Проверка журнала](https://github.com/rullina/kvartal01/blob/fb9c97998724360ec5fdb969d0c127884cb91a06/unity/Kvartal01/Assets/Kvartal/DemoAudio/Tests~/HostChecks/verify_win64_player_log.py) · [Unity CI](https://github.com/rullina/kvartal01/actions/runs/50376967175) · [.NET](https://github.com/rullina/kvartal01/actions/runs/50376967173)
 
