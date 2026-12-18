@@ -1,0 +1,64 @@
+# «Квартал 01» · Первый цельный игровой эпизод
+
+[rullina/kvartal01](https://github.com/rullina/kvartal01) · [AGENTS.md](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/AGENTS.md) · [Решение владельца #118](https://github.com/rullina/kvartal01/issues/118) · [rullina/assets](https://github.com/rullina/assets) · [Подборка](https://github.com/rullina/assets/blob/main/credits/asset-wishlist.md)
+
+Разрабатываем игру заново на Unity. Из предыдущей версии на Godot бери идеи и пригодные модели, текстуры, анимации, звуки и данные. Используй готовые Unity-компоненты, где они подходят. Сохраняй возможность заменить временные модели, не привязывай игровую логику к именам их костей и узлов. Первую сборку не задерживай ради финального качества ассетов.
+
+## Что принимаем
+
+Запускаем один Win64 без параметров. В дневном дворе подходим к водительской двери Нивы, садимся, проезжаем с поворотом, меняем наружную камеру на салонную, останавливаемся и выходим рядом с машиной. Пешком видим ПМ в руках, стреляем по мишеням и окну. В том же пространстве встречаем одного взрослого вымышленного бойца SWAT. Проверяем его поведение, физические реакции и следы при движении. Нажимаем B и проходим всё второй раз без перезапуска процесса.
+
+Первая версия нужна для игры и дальнейших испытаний. Модель можно улучшить позднее. Рабочие переходы между режимами, игровая стрельба, движение и реакция бойца, звук и повторный проход нужны уже сейчас. Служебные стенды и измерения остаются у разработчиков. В игре нет обязательного меню испытаний или переключения полигонов.
+
+## Очередь запуска
+
+| Исполнитель | Старт | Собственная ветка | Результат |
+|---|---|---|---|
+| [01 · B](01-B-yard.md) | Сейчас | `unity/demo-01-yard` | Двор и маршрут к месту встречи, точка укрытия, окно, свет и коллизии |
+| [02 · C](02-C-niva.md) | Сейчас | `unity/demo-02-niva` | Нива, две камеры и переход к пешему вводу без второго контроллера |
+| [03 · D1](03-D1-pm.md) | Сейчас | `unity/demo-03-pm` | ПМ в руках, полёт пуль, отклик материалов и доказанный сигнал контакта |
+| [04 · D2](04-D2-reactions.md) | После D1 | `unity/demo-04-reactions` | Боец SWAT в движении, физический отклик, следы, стекло |
+| [05 · E](05-E-audio.md) | Сейчас | `unity/demo-05-audio` | Звук улицы, машины, шагов, перестрелки и стекла |
+| [06 · F1](06-F1-build.md) | После B, C, D1, D2, E | `unity/demo-06-build` | Одна стартовая сцена, единый сброс, PR, ZIP и SHA-256 |
+| [07 · F2](07-F2-acceptance.md) | После F1 | `unity/demo-07-qa` | Два прохода на одном ZIP, видео и журнал, отдельная оценка на целевом ПК |
+
+Владелец пересылает четыре стартовых файла по отдельности. 00 принимает результаты. Для 04 подставляет SHA D1 с тестом, для 06 — принятые коммиты и инструкции всех пяти модулей, для 07 — SHA исходников, путь к архиву, SHA-256 и инструкцию. До заполнения входов 04, 06, 07 ждут. Ветки предложены для работы, задания не запущены.
+
+## Проверка основы A1
+
+Снимок GitHub на момент подготовки. Эти PR открыты. [Замысел](https://github.com/rullina/kvartal01/blob/f61516c5fc5f805fa938212c83ef39adea8c70d6/docs/map/ideas.md) и [Атлас](https://github.com/rullina/kvartal01/blob/f61516c5fc5f805fa938212c83ef39adea8c70d6/docs/map/data.py) из [#119](https://github.com/rullina/kvartal01/pull/119) разделяют пожелания владельца и принятые проверки. Более свежие сборки сверены с кодом и журналами Actions.
+
+| Источник | Подтверждение | Граница результата |
+|---|---|---|
+| [main · 2caee74](https://github.com/rullina/kvartal01/commit/2caee74f9fd645c3d754fa27bd94f9633ff8b0b5) и [#144](https://github.com/rullina/kvartal01/pull/144) · [610c445](https://github.com/rullina/kvartal01/commit/610c445122d4c872122ee41a1b73efd75d447bba) | [Сравнение](https://github.com/rullina/kvartal01/compare/2caee74f9fd645c3d754fa27bd94f9633ff8b0b5...610c445122d4c872122ee41a1b73efd75d447bba) показывает 8 коммитов поверх main. [журнал](https://github.com/rullina/kvartal01/actions/runs/50351154386/job/155328661549) содержит 17/17 EditMode, KV-PLAYABLE PASS и KV-NIVA PASS, 15,42 м, поворот, наружную и салонную камеры, отказ выхода на ходу, высадку и продолжение пешком | Win64 через Wine с тестовым вводом. Окружение и машина вместе. Перестрелка, общий сброс и нативный ручной проход ещё не подтверждены |
+| [#132](https://github.com/rullina/kvartal01/pull/132) · [e156015](https://github.com/rullina/kvartal01/commit/e156015c22ab6740063a817b52389f036b14581a) | Собран [d9f52f9 из #130](https://github.com/rullina/kvartal01/commit/d9f52f9b31faec57686c4106a662d3ea4e059a78). Он входит в историю #132. [журнал](https://github.com/rullina/kvartal01/actions/runs/50290697745/job/155119853752) даёт KV-SANDBOX PASS 2/2 | PlayableSandbox, движение, игровая стрельба, стекло и сброс. В этой сборке нет доработок #133, #135, #136 |
+| [#133](https://github.com/rullina/kvartal01/pull/133) · [1bed1ff](https://github.com/rullina/kvartal01/commit/1bed1ff6a916dcaca62c706df0a197748896b278) | В [журнал](https://github.com/rullina/kvartal01/actions/runs/50290597933/job/155119507726) проверен [212bc36](https://github.com/rullina/kvartal01/commit/212bc36c2fc0ad7cdc68ea374c17d7a0ee23a58e), 27 кадров, failures=0 | Отдельная сцена реакций по ключу. Нужен контакт с движущейся одетой моделью от выстрела в игровом дворе |
+| [#135](https://github.com/rullina/kvartal01/pull/135) · [7aad3b8](https://github.com/rullina/kvartal01/commit/7aad3b84384aeeaa53169130b9a43660188b0c7a) | [журнал](https://github.com/rullina/kvartal01/actions/runs/50292327413/job/155129308539) для [6150c81](https://github.com/rullina/kvartal01/commit/6150c819a19b8187b88d9a793b96d7443770c60e) с двором d9f52f9 | F9 переключал сцены. В #144 уже есть непрерывная поездка |
+| [#136](https://github.com/rullina/kvartal01/pull/136) · [ddae77f](https://github.com/rullina/kvartal01/commit/ddae77fae4d213b8437d484f593d2d499b1d35a2) | [журнал](https://github.com/rullina/kvartal01/actions/runs/50293197517/job/155128291095) для [ce756f1](https://github.com/rullina/kvartal01/commit/ce756f1af385bab8b4df14ac540785d523c734f0) | Свет и материалы в PlayableSandbox. Сверить с двором #144, заимствовать выборочно |
+| [#140](https://github.com/rullina/kvartal01/pull/140) · [9358d42](https://github.com/rullina/kvartal01/commit/9358d42e92a497b6dbbfe6d49e8f16f12761c1a8) | В отчёте указаны Linux-тесты шагов | Подключение звука к общему игроку и прослушивание открыты |
+
+Точная база для разработки — `610c445122d4c872122ee41a1b73efd75d447bba`. В логе плеера для PR #144 записан тестовый merge `3a04597acf7287f68d891f35788a1847b6fc7aef`. У обоих коммитов одно дерево Git `58865a8f754fa174903721c1d8d61f50e3c75959`. Дерево подтверждает совпадение исходников. Для приёмки каждого нового билда всё равно требуется его собственный SHA и хеш ZIP.
+
+[Версия редактора](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/ProjectSettings/ProjectVersion.txt) · [Пакеты](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Packages/manifest.json) · [Сборка и маршрут](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/docs/unity/courtyard-niva-demo.md) · [Unity CI](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/.github/workflows/unity.yml)
+
+## Решения A2
+
+1. Ветки берут общий снимок через fast-forward от указанного main. В 04 сначала входит принятый D1. При смене истории сверить базу заново. Открытые ветки целиком не объединять. 06 собирает изменения B → C → D1 → D2 → E с сохранением авторства и без повторного переноса D1. Правки доски и сгенерированной сводки согласовать отдельно по карточкам.
+2. [NivaPilotBuild.cs](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Vehicles/NivaPilot/Editor/NivaPilotBuild.cs) генерирует сцену до каждой сборки. 06 владеет генератором, входной сценой, EditorBuildSettings, пакетами, слоями, общей раскладкой и сбросом. 01 передаёт точки и геометрию. 02 сохраняет движение и камеру в [NivaPilot.cs](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Vehicles/NivaPilot/NivaPilot.cs). Новые точки подключения `CanUseWeapon`, `ViewReady(bool)` и `TickAfterView(bool)` предложены координатором. Это часть заданий 02–03. Текущий код их ещё не предоставляет.
+3. [PmWeapon](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Weapons/Rifles.cs) → [BulletSimulator.cs](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Core/Ballistics/BulletSimulator.cs) → [UnityBulletWorld](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Core/Ballistics/UnityBulletWorld.cs) → [Hits.cs](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Contracts/Hits.cs). Модуль 03 владеет физическим шагом. 04 обрабатывает контакт цели через BulletHit. Для остальных поверхностей используется SurfaceImpact. HitLanded сообщает результат. Одно попадание не должно порождать два отклика.
+4. [Роль SWAT в исходной игре](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/scripts/actors/actor.gd) назначает роли SWAT модель [Police_Male_02.fbx](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/assets/characters/Police_Male_02/Police_Male_02.fbx). Есть [swat_rifle.glb](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/assets/characters/weapons/swat_rifle.glb), [PoliceAI.cs](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Actors/AI/PoliceAI.cs), [ImpactMarks.cs](https://github.com/rullina/kvartal01/blob/1bed1ff6a916dcaca62c706df0a197748896b278/unity/Kvartal01/Assets/Kvartal/CharacterReactionDemo/ImpactMarks.cs), [SandboxWindow.cs](https://github.com/rullina/kvartal01/blob/e156015c22ab6740063a817b52389f036b14581a/unity/Kvartal01/Assets/Kvartal/SandboxPhysics/SandboxWindow.cs). Это компоненты и исходники. Качество модели, хват, анимации, сквозное поведение и связь с ПМ нужно подтвердить в новой сборке.
+5. 05 даёт реализацию ISfxService для [Services.cs](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/unity/Kvartal01/Assets/Kvartal/Contracts/Services.cs). 06 устанавливает её и связывает с движением, машиной, выстрелами и окном. WASD и мышь для ходьбы, E для посадки и выхода, C для камеры, пробел для тормоза, ПКМ и ЛКМ для ПМ, R для перезарядки, B для сброса. После Esc первый щелчок только возвращает управление.
+6. [check_demo_win64.ps1](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/tools/unity-demo/check_demo_win64.ps1) проверяет автомобильный этап. 06 расширяет проверку до двух проходов. 07 получает именно сохранённый ZIP. [Unity CI](https://github.com/rullina/kvartal01/blob/610c445122d4c872122ee41a1b73efd75d447bba/.github/workflows/unity.yml) ограничивает выгрузку. В отсутствие доступного артефакта допустим путь в согласованной среде хранения. Бинарные файлы и ассеты наружу не выкладывать.
+
+## Короткий отчёт для 00
+
+```text
+ID и статус (проверено / частично / блокер)
+PR или патч, входной SHA, свои коммиты, проверенный SHA
+Что изменилось для игрока и в каких файлах
+Среда, версии, команда и фактический результат
+Ссылка на лог, кадры или видео
+Подключение, зависимости и сброс
+Что не проверено, точный блокер и следующий шаг
+Для F1/F2 — путь к ZIP, SHA-256, результаты обоих проходов
+```
