@@ -13,4 +13,4 @@
 
 По сообщению владельца проекта, ChatGPT, Claude и Gemini подтвердили наличие лицензий на все позиции обоих каталогов.
 
-Горизонт вех М0–М6, Атлас и Замысел в `rullina/kvartal01`: [ROADMAP](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md) · [Атлас](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Замысел](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md).
+Вехи свободной песочницы, Атлас и Замысел в `rullina/kvartal01`: [ROADMAP](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md) · [Атлас](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Замысел](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md).
