@@ -1,5 +1,7 @@
 # Подбор ассетов для «Квартала 01»
 
+[Главная Assets](../README.md) · [Текущий Атлас игры](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Текущий Замысел игры](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md)
+
 Первый отбор нужен для пяти задач P0. На заезде игрок должен видеть узнаваемую Ниву, читаемые материалы, свет и разрушаемую стену. Отдельная FPS-песочница нужна для движения, окна и реакций взрослого тестового персонажа. Очередь ниже предлагает, что сравнить, начиная с уже имеющегося. [Решение владельца](https://github.com/rullina/kvartal01/issues/118) · [«Хотелки» в «Замысле»](https://github.com/rullina/kvartal01/blob/aec862316c49b7c319338239706cf6d38744e353/docs/map/ideas.md#L249-L319) · [Атлас](https://github.com/rullina/kvartal01/blob/aec862316c49b7c319338239706cf6d38744e353/docs/map/kvartal01-map.html)
 
 База для сравнения — Unity **6000.3.30f1**, **URP 17.3.0** и **Input System 1.14.2**. Кабинет 203 и отдельные ревизии двора запускались на Win64. Эти результаты относятся к своим ревизиям и сценам. Данные о кандидатах собраны по карточкам издателей, документации, превью и файлам проекта. Импорт новых пакетов, FPS на RTX 3060 и звук в сборке ещё предстоит проверить. [Атлас, исходные статусы](https://github.com/rullina/kvartal01/blob/aec862316c49b7c319338239706cf6d38744e353/docs/map/data.py) · [Хэндофф Physics Lab v0.3](../docs/physics-lab-handoff.md)
