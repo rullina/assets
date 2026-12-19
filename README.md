@@ -13,4 +13,4 @@
 
 По сообщению владельца проекта, ChatGPT, Claude и Gemini подтвердили наличие лицензий на все позиции обоих каталогов.
 
-Вехи свободной песочницы, Атлас и Замысел в `rullina/kvartal01`: [ROADMAP](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md) · [Атлас](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Замысел](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md).
+Атлас и Замысел «Квартала 01» открываются вкладками в одном офлайн-файле из `rullina/kvartal01`. Скачайте HTML и откройте его в браузере. [Атлас и Замысел](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Замысел для чтения на GitHub](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md) · [Дорожная карта](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md).
