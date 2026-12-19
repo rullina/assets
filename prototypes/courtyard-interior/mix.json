@@ -1,0 +1,58 @@
+{
+  "sample_rate_hz": 48000,
+  "seed": 230104,
+  "master": {
+    "integrated_lufs": -23.0,
+    "max_true_peak_dbtp": -2.0,
+    "max_ab_delta_lu": 0.2,
+    "fade_in_s": 0.16,
+    "fade_out_s": 0.50
+  },
+  "yard": {
+    "period_s": 18.0,
+    "splice_s": 0.84,
+    "leaves_band_hz": [115, 7500],
+    "leaves_side_gain": 1.18,
+    "leaves_rms_dbfs": -34.0,
+    "distant_road_band_hz": [90, 690],
+    "distant_road_rms_dbfs": -41.0,
+    "distant_road_events": [[0.82, -0.23, -2], [6.37, 0.31, 0], [13.91, -0.39, -2.5]]
+  },
+  "corridor": {
+    "period_s": 10.2,
+    "splice_s": 0.8,
+    "band_hz": [85, 2150],
+    "side_fraction": 0.16,
+    "rms_dbfs": -38.0,
+    "decay_s": 0.55,
+    "ir_length_s": 0.76,
+    "diffuse_start_s": 0.056,
+    "diffuse_energy_relative": 0.50,
+    "reflection_cutoff_hz": 4500,
+    "early_taps_ms_l_r": [[12, 0.56, 0.12], [18, 0.14, 0.51], [27, -0.32, 0.16],
+                           [36, 0.19, -0.30], [48, 0.25, 0.14], [67, 0.07, 0.21], [86, -0.11, 0.08]],
+    "step_send_db": -10.5,
+    "door_send_db": -13.0
+  },
+  "portal": {
+    "half_width_m": 0.85,
+    "zone_smoothing_tau_s": 0.20,
+    "door_smoothing_tau_s": 0.045,
+    "closed_cutoff_hz": 760,
+    "open_cutoff_hz": 3800,
+    "closed_leak_db": -26.0,
+    "open_leak_db": -12.0,
+    "closed_leak_side_gain": 0.04,
+    "open_leak_side_gain": 0.18
+  },
+  "events_peak_dbfs": {
+    "paving": -11.0,
+    "tile": -12.2,
+    "threshold": -13.0,
+    "pivot": -15.7,
+    "landmark": -25.5,
+    "door_open": -17.0,
+    "door_move": -22.0,
+    "door_latch": -14.8
+  }
+}

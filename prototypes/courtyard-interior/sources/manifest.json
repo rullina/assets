@@ -1,0 +1,230 @@
+{
+  "leaves": {
+    "file": "leaves.wav",
+    "credit": "leaves",
+    "source_sha256": "8ad10b0b78b4cf659d6e59d26bc7cc0aaf6360880e0b88d32dd71a8153cf683a",
+    "sha256": "8bb76eea11b26078cea74b4c3afd5b596550cb56433f15c43d44ee540ea8ff05",
+    "source_slice_s": [
+      45.0,
+      63.84
+    ],
+    "band_hz": null,
+    "fade_s": [
+      0,
+      0
+    ]
+  },
+  "road": {
+    "file": "road.wav",
+    "credit": "road",
+    "source_sha256": "6776d9492ca6ac630159728fcf295fb3944802459041796eea5888855b8700bf",
+    "sha256": "d51abf9ab8899b25584c756bb377c37b5c8cc207ada76010bfedc3cdd7ab2c4f",
+    "source_slice_s": [
+      0,
+      2.4
+    ],
+    "band_hz": null,
+    "fade_s": [
+      0.17,
+      0.32
+    ]
+  },
+  "paving_1": {
+    "file": "paving_1.wav",
+    "credit": "concrete",
+    "source_sha256": "a212ad7c507cfae371b92568c511e82e03c7014006ac0cd6704a07c67f9ad486",
+    "sha256": "65f146d9eb05534d00d23840da8a7f75f6f6ce7b823a3536f9f4e6138af61d7d",
+    "source_slice_s": [
+      0.294,
+      0.575
+    ],
+    "band_hz": [
+      78,
+      7200
+    ],
+    "fade_s": [
+      0.008,
+      0.064
+    ]
+  },
+  "paving_2": {
+    "file": "paving_2.wav",
+    "credit": "concrete",
+    "source_sha256": "a212ad7c507cfae371b92568c511e82e03c7014006ac0cd6704a07c67f9ad486",
+    "sha256": "54fcf609270f0df4298505726f98c0bd945cc099edeec7377012359afa83c0ed",
+    "source_slice_s": [
+      3.258,
+      3.534
+    ],
+    "band_hz": [
+      78,
+      7200
+    ],
+    "fade_s": [
+      0.008,
+      0.064
+    ]
+  },
+  "paving_3": {
+    "file": "paving_3.wav",
+    "credit": "concrete",
+    "source_sha256": "a212ad7c507cfae371b92568c511e82e03c7014006ac0cd6704a07c67f9ad486",
+    "sha256": "4f3a696a193a734a25d3a334d23ac4b190e1b4a9cfa37aeae18a110b5ccf03eb",
+    "source_slice_s": [
+      8.699,
+      8.985
+    ],
+    "band_hz": [
+      78,
+      7200
+    ],
+    "fade_s": [
+      0.008,
+      0.064
+    ]
+  },
+  "paving_4": {
+    "file": "paving_4.wav",
+    "credit": "concrete",
+    "source_sha256": "a212ad7c507cfae371b92568c511e82e03c7014006ac0cd6704a07c67f9ad486",
+    "sha256": "a93f3a6db21212c3cb665a3785754bf38540d2cf6d38d0273e33a85c7469b0b0",
+    "source_slice_s": [
+      12.65,
+      12.959
+    ],
+    "band_hz": [
+      78,
+      7200
+    ],
+    "fade_s": [
+      0.008,
+      0.064
+    ]
+  },
+  "paving_5": {
+    "file": "paving_5.wav",
+    "credit": "concrete",
+    "source_sha256": "a212ad7c507cfae371b92568c511e82e03c7014006ac0cd6704a07c67f9ad486",
+    "sha256": "4a66c22bae873abbe5d92b673ae58a7fae9d5207aa46b981b69397480d811aa7",
+    "source_slice_s": [
+      15.028,
+      15.314
+    ],
+    "band_hz": [
+      78,
+      7200
+    ],
+    "fade_s": [
+      0.008,
+      0.064
+    ]
+  },
+  "paving_6": {
+    "file": "paving_6.wav",
+    "credit": "concrete",
+    "source_sha256": "a212ad7c507cfae371b92568c511e82e03c7014006ac0cd6704a07c67f9ad486",
+    "sha256": "2b6ae3c4aa67b8e32c89919b2925c3f202bfedd2c1eca284f4c3f842e70f067a",
+    "source_slice_s": [
+      18.165,
+      18.439
+    ],
+    "band_hz": [
+      78,
+      7200
+    ],
+    "fade_s": [
+      0.008,
+      0.064
+    ]
+  },
+  "gravel": {
+    "file": "gravel.wav",
+    "credit": "gravel",
+    "source_sha256": "36fb86dc8443750d16ccff669e7497848735b67570619d9cec7bdd84003e960e",
+    "sha256": "52994d3aab5fb67bc7ef05ff964856e9bfb7000139a0eb2071717a6687c683fc",
+    "source_slice_s": [
+      0,
+      0.31
+    ],
+    "band_hz": [
+      330,
+      4900
+    ],
+    "fade_s": [
+      0.006,
+      0.026
+    ]
+  },
+  "door_open": {
+    "file": "door_open.wav",
+    "credit": "door",
+    "source_sha256": "e30e2458075341284c4f17941e2cb5df1c62fcc45a66b400142fea1f735be390",
+    "sha256": "f155bbe3ac70b9c83677e447cd863bd4c52cf0851a0ce132176b7e06973a345e",
+    "source_slice_s": [
+      1.172,
+      2.002
+    ],
+    "band_hz": [
+      90,
+      7300
+    ],
+    "fade_s": [
+      0.008,
+      0.05
+    ]
+  },
+  "door_move": {
+    "file": "door_move.wav",
+    "credit": "door",
+    "source_sha256": "e30e2458075341284c4f17941e2cb5df1c62fcc45a66b400142fea1f735be390",
+    "sha256": "4f1fae1e75cb799a44a4b491af73995f729753e6a783bd9b1d110c725e3688d6",
+    "source_slice_s": [
+      2.802,
+      3.107
+    ],
+    "band_hz": [
+      100,
+      4600
+    ],
+    "fade_s": [
+      0.01,
+      0.048
+    ]
+  },
+  "door_latch": {
+    "file": "door_latch.wav",
+    "credit": "door",
+    "source_sha256": "e30e2458075341284c4f17941e2cb5df1c62fcc45a66b400142fea1f735be390",
+    "sha256": "6a9c4824e3cece46fd761262a8ed946333226a28659b4c895c3b7bf4f3f5d86f",
+    "source_slice_s": [
+      3.135,
+      3.46
+    ],
+    "band_hz": [
+      76,
+      6700
+    ],
+    "fade_s": [
+      0.004,
+      0.054
+    ]
+  },
+  "landmark": {
+    "file": "landmark.wav",
+    "credit": "sparrow",
+    "source_sha256": "2f2ed60eb8b44dec689543cde5636b99399608a5d7ba8deb8195e21f64624a3d",
+    "sha256": "8ce4c305bf6c817cb3ca3266d358769a7306225ca65af7370661f53eddf89521",
+    "source_slice_s": [
+      0.785,
+      1.395
+    ],
+    "band_hz": [
+      1350,
+      7200
+    ],
+    "fade_s": [
+      0.016,
+      0.036
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+Квартал 01 · Двор — порог — коридор
+Подробности об исходниках и правках находятся в credits/sound.md.
+
+Leaves in the wind — Gravity Sound (CC BY 4.0 International).
+https://commons.wikimedia.org/wiki/File:Leaves_in_the_wind_(Gravity_Sound).wav
+https://creativecommons.org/licenses/by/4.0/
+Из записи взят фрагмент, скорректированы спектр, стереоширина и уровень, собрана петля.
+
+Cars in Motion, rough asphalt — Soundholder (CC BY 3.0 Unported).
+https://freesound.org/people/Soundholder/sounds/425530/
+https://creativecommons.org/licenses/by/3.0/
+Использован обработанный монофрагмент rullina/kvartal01. Дополнительно убраны верхние
+частоты, изменена панорама, фрагмент сведен с листвой как дальний шум улицы.
+
+Footsteps on concrete — florianreichelt (CC0).
+https://freesound.org/people/florianreichelt/sounds/459964/
+Wooden door 1, opening and closing — Pfannkuchn (CC0).
+https://freesound.org/people/Pfannkuchn/sounds/342873/
+201003 House Sparrows, close various calls, TORONTO 8am — TRP (CC0).
+https://freesound.org/people/TRP/sounds/568821/
+Дорожки подготовлены из фрагментов HQ-превью, сведены в моно, отфильтрованы и выровнены.
+
+step_gravel0.wav — оригинальный синтез для rullina/kvartal01 (CC0).
+https://github.com/rullina/kvartal01/blob/f10b43420f7973f86d8d3de3e951271359f04bdc/credits/sound.md
+https://creativecommons.org/publicdomain/zero/1.0/
+В прототипе негромкий слой под записанными шагами. Тон коридора, плитка,
+порог, разворот и импульс коридора синтезированы для этого прототипа.

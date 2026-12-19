@@ -1,0 +1,124 @@
+{
+  "masters": {
+    "A": {
+      "frames": 1824000,
+      "seconds": 38.0,
+      "trim_db": 7.28,
+      "integrated_lufs": -23.0,
+      "true_peak_dbtp": -5.05,
+      "loudness_range_lu": 1.6,
+      "sample_peak_dbfs": -5.05,
+      "stem_sum_max_error_fs": 2.384185791015625e-07
+    },
+    "B": {
+      "frames": 1824000,
+      "seconds": 38.0,
+      "trim_db": 7.54,
+      "integrated_lufs": -23.0,
+      "true_peak_dbtp": -4.79,
+      "loudness_range_lu": 2.4,
+      "sample_peak_dbfs": -4.79,
+      "stem_sum_max_error_fs": 4.76837158203125e-07
+    }
+  },
+  "loops": {
+    "yard": {
+      "seconds": 18.0,
+      "seam_delta_dbfs": -69.39,
+      "p999_adjacent_delta_dbfs": -39.27,
+      "seam_rms_change_db_100ms": -0.09
+    },
+    "corridor": {
+      "seconds": 10.2,
+      "seam_delta_dbfs": -58.77,
+      "p999_adjacent_delta_dbfs": -41.32,
+      "seam_rms_change_db_100ms": 0.6
+    }
+  },
+  "transition": {
+    "hold": {
+      "integrated_lufs": -24.06,
+      "true_peak_dbtp": -7.05,
+      "loudness_range_lu": 1.9,
+      "seconds": 10.0,
+      "max_zone_step_per_sample": 1.8560010638324353e-05,
+      "max_aperture_step_per_sample": 4.7663023908350866e-05,
+      "max_ambience_sample_step_dbfs": -31.37,
+      "stationary_4_to_8_s": {
+        "zone_min": 0.499998,
+        "zone_max": 0.5,
+        "retriggered_cues": 0
+      }
+    },
+    "quick_turn": {
+      "integrated_lufs": -23.19,
+      "true_peak_dbtp": -4.22,
+      "loudness_range_lu": 2.1,
+      "seconds": 8.0,
+      "max_zone_step_per_sample": 3.097828141268577e-05,
+      "max_aperture_step_per_sample": 5.79904685054089e-05,
+      "max_ambience_sample_step_dbfs": -29.39,
+      "maximum_indoor_weight": 0.785017,
+      "indoor_weight_at_end": 0.0
+    }
+  },
+  "space": {
+    "yard": {
+      "seconds": [
+        3,
+        7
+      ],
+      "a_bed_side_mid_db": -4.7,
+      "b_bed_side_mid_db": -4.7,
+      "b_yard_relative_to_a_db": 0.0,
+      "b_indoor_weight": 0.0,
+      "b_door_open_fraction": 0.0
+    },
+    "threshold": {
+      "seconds": [
+        12.9,
+        14.9
+      ],
+      "a_bed_side_mid_db": -5.78,
+      "b_bed_side_mid_db": -8.19,
+      "b_yard_relative_to_a_db": -1.38,
+      "b_indoor_weight": 0.4988,
+      "b_door_open_fraction": 1.0
+    },
+    "corridor_closed": {
+      "seconds": [
+        19,
+        22
+      ],
+      "a_bed_side_mid_db": -3.78,
+      "b_bed_side_mid_db": -18.9,
+      "b_yard_relative_to_a_db": -28.68,
+      "b_indoor_weight": 1.0,
+      "b_door_open_fraction": 0.0
+    },
+    "return": {
+      "seconds": [
+        33,
+        36
+      ],
+      "a_bed_side_mid_db": -4.6,
+      "b_bed_side_mid_db": -4.6,
+      "b_yard_relative_to_a_db": 0.0,
+      "b_indoor_weight": 0.0,
+      "b_door_open_fraction": 0.0
+    }
+  },
+  "sha256": {
+    "A.wav": "bc5f2b5759960f712d640f3bd8770e4a466f1e8b3631bc7a72c97fff6ffa0b36",
+    "stems/A/yard.flac": "8fc889ded11653b113f5ec59f6ba5d0fbeb6b3109e7fdcc71da22bfb1c5b4de6",
+    "stems/A/footsteps.flac": "050a464d0d66fc37ee9c580dc4b5a6aa314e095eddc28f0b8c1011d02dc53004",
+    "stems/A/landmark.flac": "10575daa30cfebf1a0673bc3e4f09b9d376afe0f7db69650d971d310864a1fcf",
+    "B.wav": "d8025efea55558abdb1b2a0ad498e4783d4c1a2d6cce21b1c1e0f0b1b21dda2b",
+    "stems/B/yard.flac": "1773a7c911d2575069da7337eae99fe5d516e0dc121912aab3c14a99958f4983",
+    "stems/B/corridor.flac": "5c210b654ff7ea0b661f4deba4f0e767c8bb3ca4dab8792a5e889835143cf8d4",
+    "stems/B/footsteps.flac": "0ce5cf7373b4ba9e00124e0f1e2571a53d0bd0bb7248fdc0270d3476796a66df",
+    "stems/B/landmark.flac": "6e9f218f897614ab75fe1e26aef4590eda8fa62659da24fa3ae11f0097ee0e52",
+    "stems/B/door.flac": "4d5377bcd5d8c905d3aacafd9c8772e862322d0c7a6ceeda51d894ca235c5f51",
+    "stems/B/reflections.flac": "07b2151ca3d65200922c4fcb9fd40459cdd4a8ee2cc05071b8e00e16b0447367"
+  }
+}
