@@ -26,3 +26,13 @@
 В Unity-проекте собраны площадка на WheelCollider, стенд попаданий и ragdoll, стеклянная панель с режимами RayFire 2 и штатной физики Unity, а также каталог из 65 сцен. Для сравнения нагрузки модули можно выгружать по одному. Модель рук с пистолетом взята из Godot-версии по CC BY 4.0, сведения об авторе и источнике лежат в архиве.
 
 Проверены архив, ссылки 66 сцен сборки, синтаксис C# и соответствие вызовов RayFire исходникам поставленного пакета. Play Mode предстоит проверить в Unity Editor. [Архив проекта](https://github.com/rullina/assets/blob/01ecd8a4e5186e8d22ec52ce9b85e577e33271c6/Kvartal01-PhysicsLab-v0.2.zip)
+
+## Первый импорт v0.3 в Unity 6000.3.30f1
+
+Подготовь локальную копию исходного архива v0.3 командой из корня `rullina/assets`. Утилита сверяет SHA‑256 исходника, добавляет встроенные модули Image Conversion и Physics 2D, обновляет проверенные ссылки на Unity API и проверяет целостность нового ZIP. [Исходный архив](physics-lab-handoff.md#текущий-артефакт) · [Ошибки первого импорта](https://github.com/rullina/assets/issues/2)
+
+```sh
+python tools/prepare_physics_lab_v03.py Kvartal01-PhysicsLab-v0.3-Unity6.3.zip PhysicsLab-v0.3-prepared.zip
+```
+
+Распакуй `PhysicsLab-v0.3-prepared.zip` в новую папку и открой проект `PhysicsLaboratory` в Unity 6000.3.30f1. Дождись загрузки пакетов и завершения компиляции вне Safe Mode. Открой `Assets/PhysicsLab/Scenes/PhysicsLab.unity` и запусти Play Mode. Эти шаги подтверждают импорт и запуск для подготовленной копии.
