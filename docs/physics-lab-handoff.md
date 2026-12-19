@@ -1,5 +1,7 @@
 # Хэндофф чата · физический полигон «Квартала 01»
 
+Перед сборкой архива и при ошибках первого запуска см. [памятку и проверку пакетов PhysicsLab](physics-lab-first-import.md).
+
 ## Решение на 18 декабря 2026
 
 Для всего Unity-направления берём **6000.3.30f1**, **URP 17.3.0** и **Input System 1.14.2**. Владелец попросил опираться на версию, на которой уже сделано больше всего работы. Эта версия закреплена в `rullina/kvartal01` и для `unity/Kvartal01`, и для `tools/unity203/Unity`. Кабинет 203 и коридор на ней прошли ручную приёмку Win64. Каркас основного Unity-порта добавлен с той же версией в PR #52. Unity 6.3 LTS поддерживается до декабря 2027. [Версия в main](https://github.com/rullina/kvartal01/blob/8ac6ec939015fc5884a1154f5fe3946f97b9574f/unity/Kvartal01/ProjectSettings/ProjectVersion.txt) · [Кабинет 203](https://github.com/rullina/kvartal01/pull/6) · [Каркас Unity](https://github.com/rullina/kvartal01/pull/52) · [Редактор Unity](https://unity.com/releases/editor/whats-new/6000.3.30f1)
