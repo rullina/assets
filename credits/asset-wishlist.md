@@ -20,6 +20,8 @@
 
 Сравнение провести в Win64 D3D11 на целевой машине с Unity 6000.3.30f1 и URP 17.3.0. Сохранить одинаковые камеру, свет, входные события и физический шаг. На нескольких повторениях проверять сохранение модели, скачок таза, остаточную дрожь, повторяемость повреждений, отсутствие лишних объектов после `B` и p95/p99 времени кадра. В отчёте приложить одинаково снятые клипы, логи и точные версии. Повторный импорт и нативное сравнение этих кандидатов ещё нужны.
 
+Также рассмотрены Oodles Engine как полная замена движения персонажа, NodeCanvas и Behavior Designer Pro 3 для более сложных графов поведения, Vehicle Physics Pro как полная замена шасси, Deform как основа для собственной логики накопления повреждений. Возвращаться к ним, если узкие варианты не решат задачу. [Oodles Engine](https://assetstore.unity.com/packages/templates/systems/oodles-engine-active-ragdoll-controller-274320) · [NodeCanvas](https://nodecanvas.paradoxnotion.com/documentation/) · [Behavior Designer Pro 3](https://assetstore.unity.com/packages/tools/visual-scripting/behavior-designer-pro-3-dots-powered-behavior-trees-368344) · [Vehicle Physics Pro](https://vehiclephysics.com/about/licensing/) · [Deform](https://github.com/keenanwoodall/Deform)
+
 ## Ориентиры владельца
 
 **GTA VI — главный ориентир для «Квартала 01» в целом.** На игровых фрагментах оцениваем, насколько убедительно работают вместе свет и материалы, анимация персонажей, физика машин и реакция окружения на действия игрока.
