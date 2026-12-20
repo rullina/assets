@@ -1,0 +1,23 @@
+name: Publish the Profile 6 handoff
+on:
+  push:
+    branches: [publish/euphoria-research-handoff-profile-6]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify and upload the handoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha256sum -c .release/euphoria-research-handoff-profile-6.sha256
+          unzip -t .release/euphoria-research-handoff-profile-6.zip
+          gh release upload euphoria-lab-v1 '.release/euphoria-research-handoff-profile-6.zip#Хэндофф исследования I-13 · ПРофиль 6'
