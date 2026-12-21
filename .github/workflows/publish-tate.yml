@@ -1,0 +1,38 @@
+name: Publish I-13 handoff Tate
+on:
+  push:
+    branches: [publish/i13-tate-4b5e560]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'rullina/assets'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .release
+      - name: Publish and verify the Tate ZIP
+        working-directory: .release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: rullina/assets
+          TAG: i13-handoff-2026-12-21
+          RELEASE_ID: '491019198'
+        run: |
+          set -euo pipefail
+          file=I13-Tate-Handoff-4b5e560.zip
+          test "$(gh api "repos/$GH_REPO/releases/$RELEASE_ID" --jq .tag_name)" = "$TAG"
+          test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+          test "$(sha256sum "$file" | cut -d ' ' -f 1)" = 811bda5fe638105866aff80de59316d6d3b8c746d5e6a86249a206ab439d914c
+          sha256sum -c "$file.sha256"
+          unzip -tq "$file"
+          gh release upload "$TAG" "$file" "$file.sha256"
+          gh release download "$TAG" -p "$file" -p "$file.sha256" --dir "$RUNNER_TEMP/verifyTate"
+          cd "$RUNNER_TEMP/verifyTate"
+          sha256sum -c "$file.sha256"
+          unzip -q "$file" -d unpacked
+          cd unpacked/I13-Tate
+          sha256sum -c SHA256SUMS
