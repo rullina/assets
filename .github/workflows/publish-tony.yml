@@ -1,0 +1,40 @@
+name: Publish I-13 handoff Tony
+on:
+  push:
+    branches: [publish/i13-tony-3a8bb8e]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'rullina/assets'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reassemble the original archive and verify both SHA-256 digests
+        working-directory: .release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: rullina/assets
+          TAG: i13-handoff-2026-12-21
+        run: |
+          set -euo pipefail
+          file=I13-Tony-Handoff-3a8bb8e.zip
+          nested=I13-Tate-Handoff-4b5e560.zip
+          test "$(gh api "repos/$GH_REPO/releases/491019198" --jq .tag_name)" = "$TAG"
+          gh release download "$TAG" -p "$nested"
+          echo "811bda5fe638105866aff80de59316d6d3b8c746d5e6a86249a206ab439d914c  $nested" | sha256sum -c -
+          cat before-tate.part "$nested" after-tate.part > "$file"
+          echo "1f8feee6185ef9bf16f46b51cb80c5e1d1d0e13d22557ab2fd89a43cc1ce110e  $file" | sha256sum -c -
+          sha256sum -c "$file.sha256"
+          unzip -tq "$file"
+          gh release upload "$TAG" "$file" "$file.sha256"
+          gh release download "$TAG" -p "$file" -p "$file.sha256" --dir "$RUNNER_TEMP/verifyTony"
+          cmp "$file" "$RUNNER_TEMP/verifyTony/$file"
+          cd "$RUNNER_TEMP/verifyTony"
+          sha256sum -c "$file.sha256"
+          unzip -q "$file" -d unpacked
+          cd unpacked/Tony
+          sha256sum --quiet -c SHA256SUMS
