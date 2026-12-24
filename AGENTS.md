@@ -62,4 +62,4 @@ Specify recommended model and effort in every assignment and handoff, including 
 
 ## Pull requests
 
-The owner authorizes writers to merge their own current and future PRs into `main` without reconfirmation once CI passes on the latest commit and GitHub confirms no conflicts. Recheck after every head change.
+The owner authorizes writers to merge PRs without reconfirmation once CI passes on the latest commit and GitHub confirms no conflicts. Recheck after every head change.
