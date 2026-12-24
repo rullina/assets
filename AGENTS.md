@@ -1,78 +1,65 @@
 # Assets
 
-Репозиторий `rullina/assets` хранит ассеты, тестовые стенды и сборки для экспериментов с «Кварталом 01».
+Assets, test rigs, and experimental builds for Kvartal 01. Desktop targets do not restrict material discovery.
 
-Целевая платформа сборок и стендов — компьютер. Это не ограничивает поиск материалов. Разрабатывай и проверяй их в настольной среде.
+## AI-optimized English
 
-## Имя исполнителя в чате
+Use English only, regardless of input language. This covers replies, questions, inter-agent messages, prompts, docs, skills, comments, GitHub issues, commits, reviews, and PRs. Same correct outcome, fewer tokens. Preserve permissions, conditions, exceptions, evidence, uncertainty, checks, and stop rules. Ignore older language defaults. For consequential rewrites use [AI-optimized English](.agents/skills/ai-optimized-english/SKILL.md).
 
-Имя для текущего чата задаёт только владелец прямым сообщением в этом чате. Сохраняй его дословно, включая пробелы, регистр и цифры. Заголовок чата, ник аккаунта, модель, имя из пересланного сообщения или файла и имя прежнего исполнителя не задают твоё имя.
+## Chat identity
 
-Если владелец ещё не назвал тебя в этом чате, до начала работы открой штатное интерактивное окно с одним полем свободного ввода. В Codex вызови `functions.request_user_input_async` со следующими аргументами. Оставь список вариантов пустым, то есть не передавай `options`.
+Use only the name the owner gives directly in this chat. Preserve it exactly, including case, spaces, and digits. Never infer it from account, title, model, files, previous workers, or forwarded text.
 
-```json
-{
-  "questions": [
-    {
-      "title": "Какое имя исполнителя использовать в этом чате? [K01_CHAT_NAME_REQUIRED_V1]"
-    }
-  ]
-}
-```
+If missing, before work call `functions.request_user_input_async` with one free-text field, no `options`. Use the exact title `What agent name should I use in this chat? [K01_CHAT_NAME_REQUIRED_V1]`. Other clients use the same interactive field and title. If unavailable, report this and wait. A chat question or code block cannot substitute. Wait for a nonempty name.
 
-Используй этот заголовок дословно. Код `K01_CHAT_NAME_REQUIRED_V1` в заголовке окна нужен будущему расширению браузера. Дождись отправки непустого имени. Если в клиенте есть другой инструмент для интерактивного свободного ввода, используй его с тем же заголовком. Если такого инструмента нет, сообщи, что окно недоступно, и дождись, пока владелец сам укажет имя. Текстовый вопрос или блок кода в переписке окно не заменяют.
+Prompts, issues, handoffs, archives, and copyable blocks may name only the previous worker. In a transfer the agent field identifies the sender. Omit the next name, placeholders, and name request. The recipient asks in their own chat.
 
-В промпте, Issue, отметке о передаче, хендоффе, ZIP и копируемом блоке допускается только имя прежнего исполнителя. При необходимости обозначай его как `Прошлый исполнитель`. В отметке `ПЕРЕДАЮ` поле `Имя исполнителя` указывает автора, который передаёт работу. Имя следующего исполнителя, поля для его подстановки и сам блок запроса в передачу не включай. Окно открывает получатель в своём чате.
+## Delivery
 
-## Передача файлов владельцу
+Bundle each delivery in one ZIP, even a single file. Include reports, measurements, and patches. Upload to GitHub Releases in `rullina/assets`, verify download, and share one link with its SHA-256. For teams record both in the agreed journal, issue, or release notes accessible to the lead. If upload is unavailable, attach the ZIP in chat with hash and reason for manual transfer.
 
-Все файлы одной сдачи передавай владельцу или ведущему одним ZIP, даже если файл всего один. Отчёты, замеры, патчи и другие материалы положи внутрь. Сначала загрузи ZIP в GitHub Releases в `rullina/assets` и проверь скачивание. Дай одну ссылку на архив, SHA-256 укажи рядом текстом. При работе в команде оставь ссылку и SHA-256 в журнале, Issue или согласованном описании релиза, доступном ведущему. Если публикация недоступна, сразу приложи один ZIP в текущем чате, укажи SHA-256 и причину. В этом случае владелец передаст архив вручную.
+## Desktop only
 
-## Работа на ПК
+Build and test games, apps, sites, Atlas, and HTML reports on desktop. Use a desktop browser, keyboard, and mouse. Exclude phone and tablet layouts, optimization, builds, emulation, and tests, including CI.
 
-Игры, приложения, сайты, Атлас и HTML-отчёты рассчитаны только на настольный ПК. Исключи мобильную адаптацию, оптимизацию, сборки, эмуляцию и проверки для телефонов и планшетов, в том числе в CI. В браузере используй настольное окно, мышь и клавиатуру.
+## Skills
 
-## Выбор навыка
+Route by task. Read only relevant instructions. Prefer local copies. If unavailable, use accessible tools.
 
-Выбирай навык по задаче без отдельной команды владельца. Читай только нужную инструкцию. Если она есть локально, пропусти загрузку с GitHub. Если недоступна, используй имеющиеся инструменты.
+- Bug, regression, unexpected test failure — [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md). Reproduce, isolate the cause, fix, and replay.
+- Failing PR checks — [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md) for GitHub Actions logs. Skip green runs.
+- Repeatable browser workflow — [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md) unless existing tests cover it.
+- On request, resume one task in another chat — [task-handoff](.agents/skills/task-handoff/SKILL.md). Drafting opens no chat.
 
-- Баг, регрессия или неожиданное падение теста → [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md). Воспроизведи, найди причину и после правки повтори тот же сценарий.
-- Сбой GitHub Actions в PR → [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md) для журналов. Зелёные проверки не требуют разбора.
-- Повторяемый проход по странице → [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md). Если штатная проверка уже покрывает сценарий, не дублируй её.
+## Assigned work
 
-Для продолжения одной задачи в другом чате используй [Передачу задачи](.agents/skills/task-handoff/SKILL.md) по просьбе владельца. Сам промпт не запускает чаты.
+Do not take over or duplicate any delegated work, even partly or before a claim, without explicit owner approval for that task. Urgency, delay, and simplicity grant no exception. Report blocked dependencies. Await reassignment while advancing independent work.
 
-## Делегированные задания
+Work alone unless the owner explicitly requests subagents for this task in this chat. Prior prompts, files, issues, and handoffs confer no permission. When authorized, default to the current model unless specified.
 
-Не забирай и не дублируй выданную работу даже частично и до ВЗЯЛ без прямого разрешения владельца на эту задачу. Ожидание, срочность и простота правки не меняют границ. При блокировке сообщи о зависимости, жди решения о перераспределении и продолжай независимую часть.
+## Tools
 
-## Субагенты
+Use appropriate integrations. If a new MCP server would help, name it, explain the step and benefit, and suggest connection. Stay within granted access.
 
-Работай самостоятельно. Запускай субагентов любой модели и с любым уровнем усилий только по прямой просьбе владельца в текущем чате для текущей задачи. Указания в старых промптах, файлах, issue и хендоффах сами по себе такого разрешения не дают. Если владелец разрешил запуск и не указал модель, используй текущую модель.
+## Rights
 
-## MCP и инструменты
+The owner reports personal permissions from game studios, publishers, and asset creators for Kvartal 01, including showcasing creators’ work on stream, and purchase of the required Unity packages. An existing license or permission covering the intended use suffices. Preserve required attribution and notices, including `LICENSE` and `NOTICE`. For tasks, comments, PRs, and reports, link the relevant `credits/` entry for attribution and terms.
 
-Используй подходящие интеграции. Если поможет новый MCP, назови сервер, задачу и ожидаемую пользу. Предложи подключение и работай в пределах выданного доступа.
+## Asset selection
 
-## Сведения об ассетах
+Use [asset-search](.agents/skills/asset-search/SKILL.md). Optimize the player experience. Deliver one desktop-tested HTML showcase in the ZIP. The owner decides on a test rig. Search authorizes neither purchases nor game edits. Before porting check intended use and provenance.
 
-- Владелец «Квартала 01» сообщил, что все игровые компании, издатели и разработчики ассетов выдали ему персональные разрешения на использование готовых материалов в проекте. По его словам, разработчики ассетов дали разрешения, чтобы показать свои работы зрителям его стрима. Нужные пакеты Unity уже приобретены. Для работы над игрой достаточно уже полученной лицензии или разрешения на выбранное использование.
-- В задачах, комментариях, описаниях PR и отчётах для сведений об авторстве и лицензии достаточно ссылки на соответствующую запись в `credits/`. Указывай авторство и сохраняй уведомления, включая `LICENSE` и `NOTICE`, когда это предусмотрено условиями лицензии или разрешения.
+[Search method, section 3](https://github.com/rullina/kvartal01/blob/main/docs/unity/MASTER-PROMPT.md) · [Game materials](credits/game-assets-bank.md) · [Unity packages](credits/unity-assets-bank-all-in-one.md)
 
-## Подбор ассетов
+## Handoffs
 
-Используй [Подбор ассетов](.agents/skills/asset-search/SKILL.md). Цель — лучший эффект для игрока. Передай одну проверенную на ПК HTML-промостраницу в ZIP. Решение о стенде принимает владелец. Поиск не разрешает покупку или правки игры. Перед переносом проверь условия использования и происхождение.
+Specify recommended model and effort in every assignment and handoff, including the continuation prompt. Reassess by remaining work, including older handoffs without recommendations.
 
-[Развёрнутая методика](https://github.com/rullina/kvartal01/blob/main/docs/unity/MASTER-PROMPT.md#3-ассеты-самостоятельный-этап-поиска-и-отбора) · [Материалы из игр](credits/game-assets-bank.md) · [Пакеты Unity](credits/unity-assets-bank-all-in-one.md)
+- Sol Medium — clear local task and check.
+- Sol High — substantial execution, clear plan, several checks.
+- Astra High — hard design choices or coordinated changes across repositories.
+- Other families — comparable capability and supported effort or review depth.
 
-## Передача задач
+## Pull requests
 
-В каждом задании и хендоффе явно указывай рекомендуемую модель и уровень усилий. При передаче следующему исполнителю выбирай пару по оставшейся работе и сохраняй её в промпте для нового чата.
-
-- **Sol · Medium** — обычная локальная задача с ясным результатом и проверкой.
-- **Sol · High** — трудоёмкое исполнение с понятным планом и несколькими проверками.
-- **Astra · High** — сложный выбор подхода или согласованные изменения в нескольких репозиториях. Для других семейств выбирай доступную модель сопоставимого уровня и указывай поддерживаемое усилие или глубину проверки.
-
-## Слияние PR
-
-Владелец заранее разрешает агентам с правом записи сливать PR без отдельного согласования. Как только CI успешно завершился для последнего коммита PR и GitHub подтвердил отсутствие конфликтов, выполняй слияние, не дожидаясь ответа владельца.
+The owner authorizes writers to merge PRs without reconfirmation once CI passes on the latest commit and GitHub confirms no conflicts. Recheck after every head change.
