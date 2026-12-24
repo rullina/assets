@@ -1,25 +1,25 @@
-# Квартал 01 · физический полигон Unity
+# Kvartal 01 Unity Physics Lab
 
-## Ресурсы проекта
+## Project resources
 
-Игра делается для личного пользования. При выборе ассетов, физики, звука и визуала считаем бюджет и доступ к ресурсам неограниченными. Владелец может заказать собственные модели, записи и разработку, приобрести пакеты или договориться с авторами и правообладателями об использовании нужных материалов.
+This game is for personal use. Assume unlimited budget and access when selecting assets, physics, sound and visuals. The owner can commission models, recordings or development, purchase packages or negotiate with creators and rights holders.
 
-[Поиск](../AGENTS.md#подбор-ассетов) открыт для любых решений. На полигоне проверяем совместимость с Unity и удобство замены. Для ригов полезны демо и проба переноса анимации. У подключённых материалов отмечаем источник, автора, версию, условия использования и модуль.
+Consider any solution in the [search](../AGENTS.md#asset-selection). Test Unity compatibility and ease of replacement in the lab. For rigs, try demos and animation retargeting. Record each integrated asset’s source, creator, version, terms and module.
 
-## Полигон
+## Lab
 
-Собираем в одной точке запуска стенды для автомобиля, стрельбы, активного ragdoll, стекла и разрушений RayFire. У каждого модуля есть свой запуск, сброс и возможность выгрузить его для сравнения нагрузки. Встроенные демо импортированных пакетов доступны из каталога сцен.
+Use a single entry point for the car, shooting, active ragdoll, glass and RayFire destruction rigs. Each module can start, reset and unload independently for load comparisons. Find imported package demos in the scene catalog.
 
-Руки и оружие на этапе полигона могут быть простыми. Используем подходящие исходники из Godot-версии, когда доступны исходные модели и текстуры. Позже сравним варианты по ригу, анимациям, масштабу, материалам, LOD и качеству звука.
+Simple hands and weapons suffice for lab tests. Reuse suitable Godot assets when the original models and textures are available. Later, compare rigs, animations, scale, materials, LOD and sound quality.
 
-## Звуковые ориентиры
+## Sound references
 
-- **Battlefield 1** — близкий и дальний планы выстрела, ощущение дистанции и пространства.
-- **Insurgency: Sandstorm** — читаемый первый импульс и различие выстрелов внутри помещений и на открытом воздухе.
-- **Metro Exodus** — механика оружия, работа с экипировкой и акустика тесных пространств.
-- **Max Payne 3** — разборчивость попаданий, падений и событий рядом с игроком.
+- **Battlefield 1** for near and distant shots, distance and space.
+- **Insurgency: Sandstorm** for a clear initial transient and distinct indoor and outdoor shots.
+- **Metro Exodus** for weapon mechanisms, equipment handling and acoustics in tight spaces.
+- **Max Payne 3** for distinct hits, falls and nearby events.
 
-На полигоне сравниваем импульс выстрела, отражения помещения, механический слой и отдельные отклики тела, брони, пола и стекла.
+Compare the shot transient, room reflections, mechanical layer and separate responses from bodies, armor, floors and glass.
 
 ## Стенд v0.2
 
@@ -27,12 +27,12 @@
 
 Проверены архив, ссылки 66 сцен сборки, синтаксис C# и соответствие вызовов RayFire исходникам поставленного пакета. Play Mode предстоит проверить в Unity Editor. [Архив проекта](https://github.com/rullina/assets/blob/01ecd8a4e5186e8d22ec52ce9b85e577e33271c6/Kvartal01-PhysicsLab-v0.2.zip)
 
-## Первый импорт v0.3 в Unity 6000.3.30f1
+## First import of v0.3 in Unity 6000.3.30f1
 
-Подготовь локальную копию исходного архива v0.3 командой из корня `rullina/assets`. Утилита сверяет SHA‑256 исходника, добавляет встроенные модули Image Conversion и Physics 2D, обновляет проверенные ссылки на Unity API и проверяет целостность нового ZIP. [Исходный архив](physics-lab-handoff.md#текущий-артефакт) · [Ошибки первого импорта](https://github.com/rullina/assets/issues/2)
+Prepare a local copy of the original v0.3 archive from the `rullina/assets` root. The tool checks the original SHA-256, adds the built-in Image Conversion and Physics 2D modules, updates verified Unity API references and checks the new ZIP’s integrity. [Original archive](physics-lab-handoff.md#current-artifact) · [First import errors](https://github.com/rullina/assets/issues/2)
 
 ```sh
 python tools/prepare_physics_lab_v03.py Kvartal01-PhysicsLab-v0.3-Unity6.3.zip PhysicsLab-v0.3-prepared.zip
 ```
 
-Распакуй `PhysicsLab-v0.3-prepared.zip` в новую папку и открой проект `PhysicsLaboratory` в Unity 6000.3.30f1. Дождись загрузки пакетов и завершения компиляции вне Safe Mode. Открой `Assets/PhysicsLab/Scenes/PhysicsLab.unity` и запусти Play Mode. Эти шаги подтверждают импорт и запуск для подготовленной копии.
+Extract `PhysicsLab-v0.3-prepared.zip` to a fresh directory. Open `PhysicsLaboratory` in Unity 6000.3.30f1. Wait for package downloads and compilation to finish outside Safe Mode. Open `Assets/PhysicsLab/Scenes/PhysicsLab.unity` and enter Play Mode to verify import and launch of the prepared copy.

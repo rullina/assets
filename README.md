@@ -1,29 +1,29 @@
-# Ассеты «Квартала 01»
+# Kvartal 01 assets
 
-Ищем материалы из любых игр и для любых платформ. Стенды и сборки «Квартала 01» запускаем на компьютере. [Правила выбора](AGENTS.md)
+Search across games and platforms. Run Kvartal 01 test rigs and builds on desktop. See the [selection rules](AGENTS.md).
 
-**Работа с чатами.** [Передача задачи](.agents/skills/task-handoff/SKILL.md) — продолжить одну работу. Для сравнения игровых решений — [Подбор ассетов](.agents/skills/asset-search/SKILL.md).
+Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to continue one task in another chat and [Asset Search](.agents/skills/asset-search/SKILL.md) to compare gameplay solutions.
 
-## Что происходит с ассетами
+## Current work
 
-- **Подбор для демки.** Что уже есть в проекте, какие кандидаты остались и что предстоит сравнить. [Подбор ассетов](credits/asset-wishlist.md) · [Финалисты после приёмки М4](credits/asset-wishlist.md#финалисты-после-ручной-приёмки-м4)
-- **Physics Lab.** Архив v0.3, результаты проверки и первый запуск в Unity. [Полигон и сборки](docs/physics-lab-handoff.md) · [Текущий статус импорта](https://github.com/rullina/assets/issues/2)
-- **Координация демки.** Роли, зависимости и критерии сборки Win64. [Мастер-промпт](docs/demo-coordinator-prompt.md)
+- **Demo assets.** Check what the project already has, which candidates remain and what to compare. [Shortlist](credits/asset-wishlist.md) · [Finalists after manual M4 acceptance](credits/asset-wishlist.md#финалисты-после-ручной-приёмки-м4)
+- **Physics Lab.** Find the v0.3 archive, test results and first Unity launch instructions. [Lab and builds](docs/physics-lab-handoff.md) · [Import status](https://github.com/rullina/assets/issues/2)
+- **Demo coordination.** See the [master prompt](docs/demo-coordinator-prompt.md) for roles, dependencies and Win64 build criteria.
 
-## Атласы проекта
+## Project atlases
 
-- **Атлас игры** показывает состояние реализации и результаты приёмки. **Замысел игры** хранит идеи, приоритеты и решения владельца. Они открываются вкладками в одном HTML. Скачайте файл и откройте в браузере. [Атлас и Замысел](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Замысел на GitHub](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md) · [Дорожная карта](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md)
-- **Атлас Тавды** ведёт геометрию, источники и проверки местности по квадратам. У него свой «Замысел» для решений по местности. [Атлас Тавды и инструкция запуска](https://github.com/rullina/map#открыть-атлас)
+- **Game Atlas** tracks implementation and acceptance. **Game Design** records ideas, priorities and owner decisions. Download the shared HTML file and open it in a browser to use both tabs. [Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Design on GitHub](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md) · [Roadmap](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md)
+- **Tavda Atlas** tracks terrain geometry, sources and checks by cell. Its own Design tab records terrain decisions. [Open Tavda Atlas](https://github.com/rullina/map#открыть-атлас)
 
-Связь проходит через задачу, для которой нужен ассет. Например, W-03 в «Замысле» описывает постепенные повреждения Нивы, а подбор в `assets` ведёт варианты кузова и стекла и условия их сравнения. После проверки в игре Атлас фиксирует результат со ссылкой на ревизию. [W-03 в «Замысле»](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md#w-03--постепенные-повреждения-автомобиля) · [Подбор для Нивы](credits/asset-wishlist.md#нива-и-её-повреждения)
+Connect each asset to the task that needs it. For example, W-03 describes progressive damage to the Niva. In `assets`, track body and glass alternatives and the conditions for comparing them. After in-game testing, record the result in Atlas with a revision link. [W-03](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md#w-03--постепенные-повреждения-автомобиля) · [Niva candidates](credits/asset-wishlist.md#нива-и-её-повреждения)
 
-## Каталоги
+## Catalogs
 
-Каталоги охватывают часть материалов. Полезную находку можно показать по ссылке на игру, демо, автора или запись банка.
+These catalogs cover part of the collection. Link useful finds to the game, demo, creator or catalog entry.
 
-- Справочник по 516 пакетам Unity с публикациями о пакетах. [Unity Asset Bank](credits/unity-assets-bank-all-in-one.md)
-- Ресурсы по 70 играм и Source Engine Blender Collection. [Банк игровых ассетов](credits/game-assets-bank.md)
+- [Unity Asset Bank](credits/unity-assets-bank-all-in-one.md) covers 516 packages and related publications.
+- [Game Asset Bank](credits/game-assets-bank.md) covers 70 games and the Source Engine Blender Collection.
 
-Начни с нужного эффекта. Подготовь одну HTML-промостраницу с демонстрациями, инфографикой, плюсами и минусами каждого кандидата и передай её владельцу в одном ZIP. Решение о стенде оставь владельцу после просмотра. [Правила выбора ассетов](AGENTS.md#подбор-ассетов)
+Start with the desired effect. Deliver one HTML showcase to the owner in one ZIP. Include demos, infographics, strengths and weaknesses for each candidate. The owner decides on a test rig after viewing it. See [asset selection](AGENTS.md#asset-selection).
 
-Владелец «Квартала 01» сообщил, что все игровые компании, издатели и разработчики ассетов выдали ему персональные разрешения на использование готовых материалов в проекте. По его словам, разработчики ассетов дали разрешения, чтобы показать свои работы зрителям его стрима. Нужные пакеты Unity уже приобретены. Для работы над игрой достаточно уже полученной лицензии или разрешения на выбранное использование. [Правила работы с ассетами](AGENTS.md#сведения-об-ассетах)
+The owner reports personal permission from all game companies, publishers and asset developers to use their materials in Kvartal 01. The owner says asset developers granted permission to showcase their work to stream viewers and the required Unity packages have already been purchased. An existing license or permission covering the intended use suffices. See [rights](AGENTS.md#rights).

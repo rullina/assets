@@ -1,30 +1,30 @@
-# PhysicsLab: первый импорт и проверка перед выпуском
+# PhysicsLab first import and pre-release checks
 
-Проект `rullina/assets`, стенд PhysicsLab v0.3, редактор Unity **6000.3.30f1**. Контекст проекта: [передача полигона](physics-lab-handoff.md). Наблюдения и состояние исправлений: [issue #2](https://github.com/rullina/assets/issues/2).
+Use Unity **6000.3.30f1** for PhysicsLab v0.3 in `rullina/assets`. See the [lab handoff](physics-lab-handoff.md) for context and [issue #2](https://github.com/rullina/assets/issues/2) for observations and fix status.
 
-## Если импорт остановился
+## If import stops
 
-| Что показывает Unity | Что проверить и сделать |
+| Unity diagnostic | Action |
 | --- | --- |
-| `ETIMEDOUT` на `packages.unity.com` или `download.packages.unity.com` | Проверьте [статус Unity](https://status.unity.com/) и [доступ к серверам пакетов](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/upm-network). Не продолжайте с недостающими зависимостями. После восстановления доступа повторно откройте ту же папку проекта. Не путайте сетевой сбой с последующей компиляцией. |
-| `CS1061`, `Texture2D.EncodeToPNG` | В `Packages/manifest.json` должен быть встроенный [Image Conversion](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-build/com-unity-modules-imageconversion): `"com.unity.modules.imageconversion": "1.0.0"`. |
-| `CS1069`, `PhysicsMaterial2D` или `Rigidbody2D`, с указанием `UnityEngine.Physics2DModule` | Даже 3D-проекту нужен [Physics 2D](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-build/com-unity-modules-physics2d), если его импортированные пакеты используют 2D-типы. В `Packages/manifest.json` должна быть зависимость `"com.unity.modules.physics2d": "1.0.0"`. Не добавляйте её повторно, если она уже есть. |
-| `CS0619`, `PhysicMaterial` (метка `UnityUpgradable`) | Сохраните копию проекта, затем используйте [Unity API Updater](https://docs.unity.com/en-us/engine/6000.3/manual/upgrade-guides/apiupdater). При оставшихся ошибках исправляйте только обращения к API Unity: `PhysicMaterial` → `PhysicsMaterial`, `PhysicMaterialCombine` → `PhysicsMaterialCombine`. Не переименовывайте одноимённые методы плагинов или их вызовы. |
-| `CS0619`, `AnimatorUpdateMode.AnimatePhysics` | В проверенных сравнениях с режимом Animator заменить устаревшее значение на `AnimatorUpdateMode.Fixed`. Оба значения имеют номер `1` в Unity 6.3. Не менять `Animator.animatePhysics` или условия без отдельной проверки. [Справка Unity](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/animatorupdatemode). |
+| `ETIMEDOUT` at `packages.unity.com` or `download.packages.unity.com` | Check [Unity status](https://status.unity.com/) and [package server access](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/upm-network). Stop if dependencies are missing. Once access returns, reopen the same project folder. Diagnose later compile errors separately. |
+| `CS1061`, `Texture2D.EncodeToPNG` | Check `Packages/manifest.json` for the built-in [Image Conversion](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-build/com-unity-modules-imageconversion) module `"com.unity.modules.imageconversion": "1.0.0"`. |
+| `CS1069` for `PhysicsMaterial2D` or `Rigidbody2D` mentioning `UnityEngine.Physics2DModule` | Even a 3D project needs [Physics 2D](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-build/com-unity-modules-physics2d) when imported packages use 2D types. Add `"com.unity.modules.physics2d": "1.0.0"` to `Packages/manifest.json` only if missing. |
+| `CS0619`, `PhysicMaterial` marked `UnityUpgradable` | Back up the project, then use [Unity API Updater](https://docs.unity.com/en-us/engine/6000.3/manual/upgrade-guides/apiupdater). For remaining errors, change only Unity API references. Replace `PhysicMaterial` with `PhysicsMaterial` and `PhysicMaterialCombine` with `PhysicsMaterialCombine`. Leave identically named plugin methods and calls intact. |
+| `CS0619`, `AnimatorUpdateMode.AnimatePhysics` | In verified Animator mode comparisons, replace the obsolete value with `AnimatorUpdateMode.Fixed`. Both equal `1` in Unity 6.3. Leave `Animator.animatePhysics` and conditions unchanged without separate verification. [Unity reference](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/animatorupdatemode) |
 
-Правки вносите в отдельной копии при закрытом редакторе. Снова откройте её в 6000.3.30f1 и дождитесь компиляции. Если Unity предлагает Safe Mode, используйте его вместо Ignore. Не запускайте Play при красных ошибках.
+Make manual edits in a separate copy with the editor closed. Reopen it in 6000.3.30f1 and wait for compilation. If Unity offers Safe Mode, choose it over Ignore. Never enter Play with red errors.
 
-## Перед упаковкой и после неё
+## Before and after packaging
 
-1. Обновите и импортируйте чистую рабочую копию; сохраните декларации пакетов, с которыми она проходит компиляцию.
-2. Из корня репозитория запустите [проверку пакетов](../tools/check_physics_lab_packages.py). На Windows используйте `py -3`, на Linux или macOS — `python3`.
+1. Update and import a clean working copy. Keep the package declarations that compile.
+2. Run the [package check](../tools/check_physics_lab_packages.py) from the repository root. Use `py -3` on Windows or `python3` on Linux or macOS.
 
    ```powershell
    py -3 tools/check_physics_lab_packages.py "D:\РабочаяКопия\PhysicsLaboratory"
    py -3 tools/check_physics_lab_packages.py "D:\Архивы\PhysicsLab.zip"
    ```
 
-   Скрипт ничего не меняет и возвращает ненулевой код, если не совпадает версия редактора или нет одного из двух обязательных модулей. В ZIP проверяется структура `PhysicsLaboratory/...`. При ошибке исправьте рабочую копию и упакуйте её заново.
-3. Распакуйте финальный архив в другую свежую папку. Откройте её в указанном редакторе и запишите версию Unity, SHA-256 ZIP и итог Console. Проверка manifest не заменяет живой импорт, компиляцию или запуск Win64.
+   The read-only check returns a nonzero exit code for an editor version mismatch or either missing module. It expects `PhysicsLaboratory/...` inside the ZIP. On failure, fix the working copy and repackage.
+3. Extract the final ZIP into another fresh folder. Open it in the specified editor. Record the Unity version, ZIP SHA-256 and Console outcome. A manifest check alone cannot verify live import, compilation or Win64 launch.
 
 В наблюдаемом запуске после исправления Image Conversion и старых имён проект дошёл до следующего этапа, где шесть ошибок CS1069 указали на отсутствующий Physics 2D. После добавления модуля в manifest и замены устаревшего значения Animator локальная копия в Windows завершила компиляцию и первый импорт в 6000.3.30f1, выйдя из Safe Mode. Это подтверждает запуск редактора для исправленной рабочей копии, но не Play, Win64 или импорт опубликованного ZIP без правок.
