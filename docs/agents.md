@@ -19,4 +19,11 @@ Specify recommended model and effort in every assignment and handoff, including 
 
 ## Rights
 
-The owner reports personal permissions from game studios, publishers, and asset creators for Kvartal 01, including showcasing creators’ work on stream, and purchase of the required Unity packages. An existing license or permission covering the intended use suffices. Preserve required attribution and notices, including `LICENSE` and `NOTICE`. For tasks, comments, PRs, and reports, link the relevant `credits/` entry for attribution and terms.
+The owner reports personal permissions from game studios, publishers, and asset creators for Kvartal 01, including showcasing creators’ work on stream, and purchase of the required Unity packages. See [mandatory safeguards](../AGENTS.md#rights).
+
+## Skill routes
+
+- Bug, regression, unexpected test failure: [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md).
+- Failing PR checks, not green runs: [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md).
+- Repeatable browser workflow not covered by existing tests: [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md).
+- Resume one task in another chat, on request: [task-handoff](../.agents/skills/task-handoff/SKILL.md). Drafting opens no chat.

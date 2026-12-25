@@ -4,7 +4,9 @@ Assets, test rigs, and experimental builds for Kvartal 01. Desktop targets do no
 
 ## AI-optimized English
 
-Every agent and tool writes English only, whatever the input language: replies, questions, agent messages, prompts, docs, rules, skills, comments, branch names, commits, PRs, reviews, issues, release notes. Git text is for agents; the owner does not read it. Write to the owner in plain, clear English. Same correct outcome, fewer tokens: preserve permissions, conditions, exceptions, evidence, uncertainty, checks and stop rules. Ignore older language defaults. Keep game dialogue, subtitles, player-facing text, quotes, third-party text and machine-read values unchanged unless the task targets them. Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only to write or rewrite rules, skills, prompts or long docs, at most once per task.
+All agents and tools use AI-optimized English regardless of input or older defaults. Cover replies, questions, agent messages, search queries, prompts, rules, skills, docs, code comments, branches, commits, issues, reviews, PRs and release notes. Write Git text for agents and plain English for the owner. Same correct outcome, fewer tokens. Preserve permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules. Preserve dialogue, subtitles, UI, player-facing text, quotes, third-party material and machine values unless explicitly targeted.
+
+Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or rewriting rules, skills, prompts or long docs, at most once per task.
 
 ## Chat identity
 
@@ -18,30 +20,25 @@ Before delivering files follow [Delivery](docs/agents.md#delivery): one ZIP, rel
 
 ## Desktop only
 
-Build and test games, apps, sites, Atlas and HTML reports with a desktop browser, keyboard and mouse. No phone or tablet layouts, optimization, builds, emulation or tests, including CI.
+Build and test games, apps, sites, Atlas and HTML reports on desktop with keyboard, mouse and desktop browser. Exclude phone and tablet layouts, optimization, builds, emulation and tests, including CI.
 
 ## Skills
 
-Open only what the task needs. Prefer local copies; if unavailable, use accessible tools.
-
-- Bug, regression, unexpected test failure: [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md).
-- Failing PR checks, not green runs: [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md).
-- Repeatable browser workflow not covered by existing tests: [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md).
-- Resume one task in another chat, on request: [task-handoff](.agents/skills/task-handoff/SKILL.md). Drafting opens no chat.
+Open only relevant skills. Prefer local copies and use accessible alternatives if unavailable. For bugs, regressions, unexpected test failures, failed CI, repeatable browser work or requested chat transfers follow [skill routes](docs/agents.md#skill-routes).
 
 ## Assigned work
 
-Do not take over or duplicate any delegated work, even partly or before a claim, without explicit owner approval for that task. Urgency, delay, and simplicity grant no exception. Report blocked dependencies. Await reassignment while advancing independent work.
+Work alone unless the owner explicitly requests subagents for this task in this chat. Prior prompts, files, issues and handoffs grant no permission. If authorized, use the current model unless specified.
 
-Work alone unless the owner explicitly requests subagents for this task in this chat. Prior prompts, files, issues, and handoffs confer no permission. When authorized, default to the current model unless specified.
+Never take over or duplicate assigned work, even partly or before a claim, without explicit owner approval for that task. No exceptions for urgency, delay or simplicity. Report blockers and await reassignment while continuing independent work.
 
 ## Tools
 
-Stay within granted access. If a new MCP server would help, name it, the step and the benefit, and suggest connecting it.
+Use suitable integrations within granted access. If useful, suggest connecting a new MCP server by name, step and benefit.
 
 ## Rights
 
-An existing license or permission covering the intended use suffices. Preserve required attribution and notices, including `LICENSE` and `NOTICE`. For tasks, comments, PRs and reports link the relevant `credits/` entry. Owner-reported permissions and purchases: [Rights](docs/agents.md#rights).
+Follow [Rights](docs/agents.md#rights) before using material. Existing permission or a license covering the use suffices. Preserve notices and attribution, including `LICENSE` and `NOTICE`. Link applicable `credits/` entries in tasks, comments, PRs and reports.
 
 ## Asset selection
 
@@ -55,4 +52,4 @@ Every assignment and handoff, continuation prompts included, gives model and eff
 
 ## Pull requests
 
-The owner authorizes writers to merge PRs without reconfirmation once CI passes on the latest commit and GitHub confirms no conflicts. Recheck after every head change.
+Writers may merge PRs without reconfirmation after CI passes on the latest commit and GitHub confirms no conflicts. Check the current base, diff, required reviews and task-specific evidence. Green unrelated checks cannot satisfy a required test. Stop on missing evidence, conflicts or unresolved blockers. Recheck every head or base change, pin the verified head SHA and confirm the merge on main.
