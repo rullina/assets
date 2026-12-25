@@ -17,10 +17,6 @@ Specify recommended model and effort in every assignment and handoff, including 
 - Astra High — hard design choices or coordinated changes across repositories.
 - Other families — comparable capability and supported effort or review depth.
 
-## Rights
-
-The owner reports personal permissions from game studios, publishers, and asset creators for Kvartal 01, including showcasing creators’ work on stream, and purchase of the required Unity packages. See [mandatory safeguards](../AGENTS.md#rights).
-
 ## Skill routes
 
 - Bug, regression, unexpected test failure: [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md).

@@ -36,13 +36,9 @@ Never take over or duplicate assigned work, even partly or before a claim, witho
 
 Use suitable integrations within granted access. If useful, suggest connecting a new MCP server by name, step and benefit.
 
-## Rights
-
-Follow [Rights](docs/agents.md#rights) before using material. Existing permission or a license covering the use suffices. Preserve notices and attribution, including `LICENSE` and `NOTICE`. Link applicable `credits/` entries in tasks, comments, PRs and reports.
-
 ## Asset selection
 
-Use [asset-search](.agents/skills/asset-search/SKILL.md). Optimize the player experience. Deliver one desktop-tested HTML showcase in the ZIP. The owner decides on a test rig. Search authorizes neither purchases nor game edits. Before porting check intended use and provenance.
+Use [asset-search](.agents/skills/asset-search/SKILL.md). Optimize the player experience. Deliver one desktop-tested HTML showcase in the ZIP. The owner decides on a test rig. Search authorizes neither purchases nor game edits.
 
 [Search method, section 3](https://github.com/rullina/kvartal01/blob/main/docs/unity/MASTER-PROMPT.md) · [Game materials](credits/game-assets-bank.md) · [Unity packages](credits/unity-assets-bank-all-in-one.md)
 
@@ -52,4 +48,4 @@ Every assignment and handoff, continuation prompts included, gives model and eff
 
 ## Pull requests
 
-Writers may merge PRs without reconfirmation after CI passes on the latest commit and GitHub confirms no conflicts. Check the current base, diff, required reviews and task-specific evidence. Green unrelated checks cannot satisfy a required test. Stop on missing evidence, conflicts or unresolved blockers. Recheck every head or base change, pin the verified head SHA and confirm the merge on main.
+Writers may merge without reconfirmation when CI passes on the latest commit, task requirements are met and GitHub reports no conflicts. Pin the checked SHA.
