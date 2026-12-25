@@ -26,4 +26,4 @@ These catalogs cover part of the collection. Link useful finds to the game, demo
 
 Start with the desired effect. Deliver one HTML showcase to the owner in one ZIP. Include demos, infographics, strengths and weaknesses for each candidate. The owner decides on a test rig after viewing it. See [asset selection](AGENTS.md#asset-selection).
 
-The owner reports personal permission from all game companies, publishers and asset developers to use their materials in Kvartal 01. The owner says asset developers granted permission to showcase their work to stream viewers and the required Unity packages have already been purchased. An existing license or permission covering the intended use suffices. See [rights](AGENTS.md#rights).
+The owner reports personal permission from all game companies, publishers and asset developers to use their materials in Kvartal 01. The owner says asset developers granted permission to showcase their work to stream viewers and the required Unity packages have already been purchased.

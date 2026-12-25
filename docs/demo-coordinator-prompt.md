@@ -16,7 +16,7 @@ Produce one runnable Win64 demo on a fictional test site. The player approaches 
 
 Use GTA VI as the main reference for cohesion, GTA IV and GTA VI for vehicle physics, and GTA IV and Max Payne 3 for body reactions and marks. Apply these references to original Kvartal 01 scenes, characters and settings. Prioritize a complete route in one environment, clear lighting, convincing feedback and sound. Reserve dismemberment for a separate later I-16 experiment. [Owner references and selection](https://github.com/rullina/assets/blob/main/credits/asset-wishlist.md#ориентиры-владельца)
 
-Start with Unity **6000.3.30f1**, **URP 17.3.0**, **Input System 1.14.2** and Win64. Verify the chosen revision’s manifest. These are build settings. Search other environments too. Record each ported asset’s source in `credits/`. [Project rules](https://github.com/rullina/kvartal01/blob/main/AGENTS.md) · [Weapon and hand models](https://github.com/rullina/kvartal01/blob/main/credits/weapons.md) · [Physics Lab](https://github.com/rullina/assets/blob/main/docs/physics-lab-handoff.md)
+Start with Unity **6000.3.30f1**, **URP 17.3.0**, **Input System 1.14.2** and Win64. Verify the chosen revision’s manifest. These are build settings. Search other environments too. [Project rules](https://github.com/rullina/kvartal01/blob/main/AGENTS.md) · [Weapon and hand models](https://github.com/rullina/kvartal01/blob/main/credits/weapons.md) · [Physics Lab](https://github.com/rullina/assets/blob/main/docs/physics-lab-handoff.md)
 
 ## Launch order
 

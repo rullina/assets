@@ -7,7 +7,7 @@ description: Compare game assets or implementations by observable effect, with v
 
 Use English throughout. Define the player experience, one representative moment, and one changed condition that separates options. Check project constraints, prior candidates, and user criteria.
 
-Consider components, combinations, custom work, and commissions. Search games including GTA, creators, other engines, research, and earlier leads. Price, platform, or availability alone need not exclude a reference. Mark unclear usage terms unknown and keep researching.
+Consider components, combinations, custom work, and commissions. Search games including GTA, creators, other engines, research, and earlier leads. Price, platform, or availability alone need not exclude a reference.
 
 ## Decide
 
@@ -19,6 +19,6 @@ For disputes propose the smallest discriminating test, such as the same push bes
 
 ## Delivery
 
-For Kvartal 01, make one visual HTML comparison. Lead with the recommendation and strongest example. Include a demo, distinction, pros, cons, and link per option. Use permitted embeds or diagrams and linked previews. Verify required offline evidence without a connection. Test on PC. Deliver one ZIP and a brief conclusion under project rules.
+For Kvartal 01, make one visual HTML comparison. Lead with the recommendation and strongest example. Include a demo, distinction, pros, cons, and link per option. Use embeds or diagrams and linked previews. Verify required offline evidence without a connection. Test on PC. Deliver one ZIP and a brief conclusion under project rules.
 
-Require authorization for test rigs, purchases, ports, and game changes. Before implementation check intended use and existing permissions. Record provenance per project rules. For ports document source and permission scope in `credits/`.
+Require authorization for test rigs, purchases, ports, and game changes.
