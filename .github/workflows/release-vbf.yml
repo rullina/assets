@@ -1,0 +1,80 @@
+name: Publish Volumetric Blood Fluids 1.0.11
+on:
+  push:
+    branches: [assets/release-vbf-1.0.11]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish-vbf-1-0-11
+jobs:
+  publish:
+    if: github.repository == 'rullina/assets' && github.event.repository.private && github.ref == 'refs/heads/assets/release-vbf-1.0.11'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_REPO: rullina/assets
+      GH_TOKEN: ${{ github.token }}
+      TAG: volumetric-blood-fluids-1.0.11
+      ZIP: Volumetric_Blood_Fluids.zip
+      HASH: 186b6ea1a5a00be18c72a797f66f6e7beee278e53e426e7a7473ea1db66bdefa
+    steps:
+      - name: Reassemble the owner archive from pinned GitHub blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only this job needs the transfer fragments. The package lives in Releases.
+          while read -r sha; do
+            gh api "repos/$GH_REPO/git/blobs/$sha" --jq '.content' | base64 --decode > "$sha.part"
+            test "$(git hash-object "$sha.part")" = "$sha"
+            cat "$sha.part" >> "$ZIP"
+          done <<'PARTS'
+          89b1a245bb8a4753d264580dcb9541da24726404
+          9f52a19dac5217c477bf6c96238064a00d0e1875
+          b48eef7e4cde79ace5c2d5ad9c82eeef082c2f83
+          707903be1e751df090c8be2ea83545502239c8fb
+          c0a715c663120939f0ff2ffe802964fced277300
+          bc7fcb0e210403157b0ddf249e4716284589765a
+          bf8b8de178d04662d79f5e0c6f98b2b02f536200
+          333c5bd58a8e30ba584061b2a1339f009ae6903f
+          807f649ca3cffcbe0dcc6e02d85ef5ff7261c7bc
+          746b20cb60aba5ffdefcc1abb08d788f91a4ebf7
+          6d18d6d6b7f50ebc1801e88375a7d538cdba5398
+          55d67da16daa7b78b61a0ee3d9337876a8b02450
+          f535c9690575c698adf15b37925427073f2f9eb7
+          3bfaaa9089793c7f6a949fc726cf03b51a3530fc
+          e69e6278fbd74b687b265f0ad31d519dc9bb13f5
+          0f01e718394398403d5ec4044feb595ded652917
+          a025effefcc0e3b2b5f91a2cb22367a541c9ef26
+          53b4c982c0ce54902d6000bf4ecdfe94d1461f26
+          1e1c33f17406a8011b379e4bc932c872c959ca1f
+          451b2071939c149e232015c9eff4f218072b4a2b
+          a5ac2cef1394e2d66bb82e8a937c68236662dcaf
+          ef1b6d2af18c7844eb3dc97adb4089c4cd4647a1
+          db8adf99a4600b0b767a97cd24dde7a9544393fc
+          24adf131c6f7ee95fea4ce76656489912f5b085c
+          dadb05fdab4635bdaa8a65c9cb23036f51d44af9
+          0f00e77c0ff1a626774a0559a2e53d51362049fa
+          971c442d99d7e909163822b0a4459a15f5beea96
+          b695f4a89ed027262c1fe53684ce687a4dcfa703
+          e0b5f93d782a348a56857af7231dca337be17b14
+          79ae83988738625ec91d96ac9d3c7e0a3a4fcd0e
+          d735fa331208fd1db02f99a064d12f85b3117a58
+          756b79650426e2b3cd13952edbbc94e4bc23d0ef
+          PARTS
+          echo "$HASH  $ZIP" | sha256sum --check
+          unzip -tq "$ZIP"
+      - name: Publish the original ZIP without replacing Latest
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "$ZIP" --latest=false --target "4a3b0001cfd8a86f8703a80962928048fe1f51a2" \
+              --title "Volumetric Blood Fluids 1.0.11 · DemoCompare" \
+              --notes "KriptoFX, owner-supplied Unity package including URP and HDRP patches. Licensed project use only. SHA-256: $HASH"
+          fi
+      - name: Download and verify release asset
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" --pattern "$ZIP" --dir verified
+          echo "$HASH  verified/$ZIP" | sha256sum --check
+          cmp "$ZIP" "verified/$ZIP"
+          gh release view "$TAG" --json url,assets --jq '{url, assets: [.assets[] | {name,size,digest}]}'
