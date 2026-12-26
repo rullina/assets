@@ -11,16 +11,16 @@ permissions:
 
 jobs:
   checks:
-    name: Документация, Python и Meadow Walk
+    name: Documentation, Python and Meadow Walk
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Проверить локальные ссылки в документации
+      - name: Check local documentation links
         run: python3 tools/check_docs.py
-      - name: Проверить синтаксис Python
+      - name: Check Python syntax
         run: python3 -m compileall -q tools samples
-      - name: Проверить генератор, маршрут и упаковку Meadow Walk
+      - name: Test Meadow Walk generation, route and packaging
         run: python3 -m unittest discover -s samples/meadow-walk -v

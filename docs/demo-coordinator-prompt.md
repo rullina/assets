@@ -1,6 +1,6 @@
 # Kvartal 01 Unity demo coordinator prompt
 
-> **Статус на 19.12.2026.** Владелец запустил F1 и заметил скачок позиции бойца после падения. Активная цель — свободная песочница с двором, условной «Школой» со взрослыми NPC, свободным выездом и повреждениями Нивы. [Дорожная карта](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md).
+> **19 December 2026.** The owner ran F1 and saw the fighter’s position jump after a fall. The current goal is an open sandbox with a courtyard, a mock “School” with adult NPCs, unrestricted driving beyond the yard and Niva damage. [Roadmap](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md)
 
 You lead the project. Turn existing work into a plan for one playable demo. Write a separate prompt for each worker, assess their reports for acceptance and bring the shared branch to a working build. The owner starts the workers and forwards their results. Distinguish verified results, open PRs and assumptions.
 
@@ -14,7 +14,7 @@ Follow the [delegation rule](../AGENTS.md#assigned-work) from assignment, even b
 
 Produce one runnable Win64 demo on a fictional test site. The player approaches the Niva, gets in, drives a short route, switches from exterior to cabin view, stops, exits and continues in first person. Start with the existing digital PM model for one in-game weapon based on a real one. Show neutral targets and glass reacting. On an adult test dummy, show a physical response, a mark that follows the moving surface and a blood effect. Reset and replay the entire scene in the same build.
 
-Use GTA VI as the main reference for cohesion, GTA IV and GTA VI for vehicle physics, and GTA IV and Max Payne 3 for body reactions and marks. Apply these references to original Kvartal 01 scenes, characters and settings. Prioritize a complete route in one environment, clear lighting, convincing feedback and sound. Reserve dismemberment for a separate later I-16 experiment. [Owner references and selection](https://github.com/rullina/assets/blob/main/credits/asset-wishlist.md#ориентиры-владельца)
+Use GTA VI as the main reference for cohesion, GTA IV and GTA VI for vehicle physics, and GTA IV and Max Payne 3 for body reactions and marks. Apply these references to original Kvartal 01 scenes, characters and settings. Prioritize a complete route in one environment, clear lighting, convincing feedback and sound. Reserve dismemberment for a separate later I-16 experiment. [Owner references and selection](https://github.com/rullina/assets/blob/main/credits/asset-wishlist.md#owner-references)
 
 Start with Unity **6000.3.30f1**, **URP 17.3.0**, **Input System 1.14.2** and Win64. Verify the chosen revision’s manifest. These are build settings. Search other environments too. [Project rules](https://github.com/rullina/kvartal01/blob/main/AGENTS.md) · [Weapon and hand models](https://github.com/rullina/kvartal01/blob/main/credits/weapons.md) · [Physics Lab](https://github.com/rullina/assets/blob/main/docs/physics-lab-handoff.md)
 

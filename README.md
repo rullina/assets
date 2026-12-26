@@ -6,16 +6,16 @@ Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to continue one task in
 
 ## Current work
 
-- **Demo assets.** Check what the project already has, which candidates remain and what to compare. [Shortlist](credits/asset-wishlist.md) · [Finalists after manual M4 acceptance](credits/asset-wishlist.md#финалисты-после-ручной-приёмки-м4)
+- **Demo assets.** Check what the project already has, which candidates remain and what to compare. [Shortlist](credits/asset-wishlist.md) · [Finalists after manual M4 acceptance](credits/asset-wishlist.md#finalists-after-manual-m4-acceptance)
 - **Physics Lab.** Find the v0.3 archive, test results and first Unity launch instructions. [Lab and builds](docs/physics-lab-handoff.md) · [Import status](https://github.com/rullina/assets/issues/2)
 - **Demo coordination.** See the [master prompt](docs/demo-coordinator-prompt.md) for roles, dependencies and Win64 build criteria.
 
 ## Project atlases
 
 - **Game Atlas** tracks implementation and acceptance. **Game Design** records ideas, priorities and owner decisions. Download the shared HTML file and open it in a browser to use both tabs. [Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Design on GitHub](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md) · [Roadmap](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md)
-- **Tavda Atlas** tracks terrain geometry, sources and checks by cell. Its own Design tab records terrain decisions. [Open Tavda Atlas](https://github.com/rullina/map#открыть-атлас)
+- **Tavda Atlas** tracks terrain geometry, sources and checks by cell. Its own Design tab records terrain decisions. [Open Tavda Atlas](https://github.com/rullina/map/blob/main/README.md#open-atlas)
 
-Connect each asset to the task that needs it. For example, W-03 describes progressive damage to the Niva. In `assets`, track body and glass alternatives and the conditions for comparing them. After in-game testing, record the result in Atlas with a revision link. [W-03](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md#w-03--постепенные-повреждения-автомобиля) · [Niva candidates](credits/asset-wishlist.md#нива-и-её-повреждения)
+Connect each asset to the task that needs it. For example, W-03 describes progressive damage to the Niva. In `assets`, track body and glass alternatives and the conditions for comparing them. After in-game testing, record the result in Atlas with a revision link. [W-03](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md#w-03--progressive-vehicle-damage) · [Niva candidates](credits/asset-wishlist.md#niva-damage)
 
 ## Catalogs
 

@@ -1,64 +1,64 @@
-# 01-B: что проверено в нейтральной визуальной части
+# 01-B verification of neutral visuals
 
-Это отчёт о двух **разных образцах**. Он не подтверждает готовность всего 01-B, игрового двора или прогулки в Unity.
+This report covers **two separate samples**. It leaves readiness of the full 01-B milestone, the game courtyard and the Unity tour unconfirmed.
 
-## Courtyard: исходный Win64-архив
+## Courtyard original Win64 archive
 
-[Прогон на f834822](https://github.com/rullina/kvartal01/actions/runs/50214891248) и [архив четырёх кадров и журнала](https://github.com/rullina/kvartal01/actions/runs/50214891248/artifacts/17190684066) относятся к отдельному двору со скамейкой. При повторном чтении этого архива валидатор подтвердил четыре PNG 1600×900, разные распакованные строки внутри каждой пары «до/после», совпадение камер и FOV и одну запись `KV-VISUAL PASS 4/4`. Это ранее снятый программный рендер D3D11 WARP, не новый запуск редактора или плеера.
+The [run on f834822](https://github.com/rullina/kvartal01/actions/runs/50214891248) and [archive of four frames and a log](https://github.com/rullina/kvartal01/actions/runs/50214891248/artifacts/17190684066) cover a separate courtyard with a bench. On rereading the archive, the validator confirmed four 1600×900 PNGs, differing decompressed scanlines in each before/after pair, matching cameras and FOV, and one `KV-VISUAL PASS 4/4` entry. This was an earlier D3D11 WARP software render. Neither Editor nor Player ran again.
 
-Для сравнения взят [снимок main 2caee74](https://github.com/rullina/kvartal01/tree/2caee74f9fd645c3d754fa27bd94f9633ff8b0b5/unity/Kvartal01/Assets/Kvartal/VisualDemo) и [проверенный исходник f834822](https://github.com/rullina/kvartal01/tree/f8348228254f807c1be8c6aa93f1c867bae4c8fa/unity/Kvartal01/Assets/Kvartal/VisualDemo). У `Courtyard.unity` совпал blob `662c70b1`; у каталогов `Materials`, `Models`, `Textures` совпали деревья `c9d3797d`, `9f5d724f`, `67328489`. Но `Editor/DemoBuild.cs` различен: `53b9d4c0` в проверенной версии, `81343443` в снимке main. Совпадение этих данных не переносит результат старого запуска на другую сборку.
+The [main snapshot at 2caee74](https://github.com/rullina/kvartal01/tree/2caee74f9fd645c3d754fa27bd94f9633ff8b0b5/unity/Kvartal01/Assets/Kvartal/VisualDemo) and [verified source at f834822](https://github.com/rullina/kvartal01/tree/f8348228254f807c1be8c6aa93f1c867bae4c8fa/unity/Kvartal01/Assets/Kvartal/VisualDemo) shared the `Courtyard.unity` blob `662c70b1`. The `Materials`, `Models` and `Textures` trees matched at `c9d3797d`, `9f5d724f` and `67328489`, respectively. But `Editor/DemoBuild.cs` differed, with `53b9d4c0` in the verified version and `81343443` in the main snapshot. Matching data does not extend the earlier result to another build.
 
-## Meadow Walk: автономная модель сквера
+## Meadow Walk standalone park model
 
-[Исходный генератор 2109626](https://github.com/rullina/assets/commit/2109626a23f42034a619af4f104d91be1c2b9ba5). Выполнены 4/4 теста генерации и структуры. Blender 4.3.2 импортировал сгенерированный glTF: 68 сеток, 3010 треугольников, 9 материалов, один направленный источник SUN. Получено изометрическое превью 850×550. SHA-256 исходного glTF: `33e4e5d6ec7a2e7653b6a74c7f20c6c9a0492c0e14159d26a278746f8de82b96`. Это свои дорожка, деревья и клумбы, не экспорт карты из другого проекта.
+The [original generator at 2109626](https://github.com/rullina/assets/commit/2109626a23f42034a619af4f104d91be1c2b9ba5) passed 4/4 generation and structure tests. Blender 4.3.2 imported the generated glTF with 68 meshes, 3,010 triangles, 9 materials and one directional SUN light. The isometric preview measured 850×550. The original glTF SHA-256 was `33e4e5d6ec7a2e7653b6a74c7f20c6c9a0492c0e14159d26a278746f8de82b96`. The path, trees and flower beds are original. No map was exported from another project.
 
-## Новая проверка: три вида с прогулочной дорожки
+## Additional check of three views from the path
 
-`walkthrough.py` заново создал Meadow Walk, импортировал glTF в пустую сцену Blender 4.3.2 и получил положения камеры из вершин самой дорожки. При дневном освещении из модели отрисованы три отдельных PNG по 864×540: начало дорожки, фиолетовая клумба в середине, дальняя клумба. На просмотренных кадрах видны цветы, деревья и кромка дорожки; близкие кроны местами выходят за границу изображения. Это три фиксированных вида на высоте 1,55 м, не видеозапись и не ручное управление.
+`walkthrough.py` regenerated Meadow Walk, imported the glTF into an empty Blender 4.3.2 scene and derived camera positions from the path vertices. Using the model’s daylight, it rendered three 864×540 PNGs showing the path entrance, the purple flower bed midway and the far bed. The reviewed images show flowers, trees and the path edge. Nearby tree crowns extend beyond the frame in places. These are three static views at 1.55 m, without video or manual controls.
 
-Проверено семь тестов Python (4 исходных + 3 новых). Отдельно в импортированной геометрии сравнили в плане все 28 отрезков средней линии дорожки с горизонтальными габаритами трёх декоративных клумб, расширенными на 0,20 м. Проекции разделены для каждой пары. Это статическая проверка конкретной модели: она не моделирует физику посетителя, коллизии деревьев, ходьбу в движке или поведение других людей.
+Seven Python tests ran (4 original + 3 new). A separate plan-view check compared all 28 imported path centerline segments with the horizontal bounds of the three decorative flower beds expanded by 0.20 m. All projected pairs were disjoint. This static model check excludes visitor physics, tree collisions, in-engine walking and other people’s behavior.
 
-| Снимок | SHA-256 исходного PNG |
+| Image | Original PNG SHA-256 |
 | --- | --- |
 | 01-arrival.png | `39c1fb3964b2738f8fa625618edbcc744d1079bccd808f7be2471bd9b94cd52b` |
 | 02-flowering-bed.png | `46fabc464addf10578f86eaeed966bcd366cad0b006e6d2152a39e6c319ed403` |
 | 03-last-garden.png | `0b343226997eba12a4f68aa2cd8fdcd6a302f20b629cd678cf51078fce4cc829` |
 
-Фактические команды для повторения — в [README](README.md#три-вида-с-прогулочной-дорожки). Проверены только этот автономный сквер и перечисленные артефакты. На текущей Unity-сборке, в основном проекте, на аппаратном GPU и на FPS этот результат не проверялся.
+See the [README](README.md#three-views-from-the-path) for the exact commands. Verification covered only this standalone park and the listed artifacts. It excluded the current Unity build, main project, hardware GPU and FPS.
 
-## Пакет для пустого проекта Unity
+## Package for an empty Unity project
 
-Отдельный образец Meadow Walk, исходная ревизия [618bec9](https://github.com/rullina/assets/commit/618bec946bec7f1fbf57b8866114328137ab675d). [Инструкция](unity/README.md) описывает два пункта меню: сначала импорт комплектного glTF, затем создание сцены из выделенного prefab. Модель собрана из собственного процедурного исходника, без сторонних текстур или плагинов. Комплект рассчитан на Unity 6000.3.30f1, Built-in либо URP; это **не готовая игра и не запись запуска редактора**.
+The standalone Meadow Walk sample started at [618bec9](https://github.com/rullina/assets/commit/618bec946bec7f1fbf57b8866114328137ab675d). The [guide](unity/README.md) describes two menu actions. Import the bundled glTF, then create a scene from the selected prefab. The original procedural model uses no third-party textures or plugins. The kit targets Unity 6000.3.30f1 with Built-in or URP. It includes **neither a finished game nor a recording of an editor run**.
 
-| Что проверено | Результат |
+| Check | Result |
 | --- | --- |
-| Python-тесты генератора, дорожки и контракта Unity | 14/14 на комплектной модели; также 14/14 в чистой копии исходников, где glTF генерируется заново. |
-| [Независимая сверка данных](unity/check_model_source.py) | SHA-256 glTF `33e4e5d6ec7a2e7653b6a74c7f20c6c9a0492c0e14159d26a278746f8de82b96`; декодированы 68 сеток и 3010 треугольников, сверены нормали после смены оси и порядка вершин, 9 материалов и 1 направленный свет. |
-| Геометрия траектории | 17 положений по центру исходной дорожки, отрезок 8,22 м, три вида. Высота 1,55 м над дорожкой; проверена геометрия на 321 точке и преобразования координат при восьми ориентациях. Это статическая проверка на исходном glTF, не физическая симуляция. |
-| [Исходники редактора](unity/Assets/MeadowWalk/Editor) | Проверены структура и ограничения редакторских команд: фиксированная модель, временная отдельная сцена, сохранение в новое имя и восстановление прежней активной сцены. Запись существующей сцены не является частью команд. |
-| Приватный комплект для импорта | ZIP: 71 656 байт, 11 файлов; CRC и байты всех файлов сверены после упаковки. SHA-256: `73d8b4e97ab0421795229910c89fa67ca5661649a69baf5d9702131bdac8c5c5`. В Git сохранены исходники, не архив и не модель. |
+| Python tests for generation, the path and the Unity contract | 14/14 passed with the bundled model and 14/14 in a clean source copy that regenerated the glTF. |
+| [Independent data check](unity/check_model_source.py) | The glTF SHA-256 was `33e4e5d6ec7a2e7653b6a74c7f20c6c9a0492c0e14159d26a278746f8de82b96`. Decoded 68 meshes and 3,010 triangles. Checked normals after changing axes and vertex order, 9 materials and 1 directional light. |
+| Route geometry | 17 positions along the original path centerline, 8.22 m of travel and three views at 1.55 m above the path. Checked geometry at 321 points and coordinate transforms in eight orientations. This was a static source glTF check without physics simulation. |
+| [Editor source](unity/Assets/MeadowWalk/Editor) | Verified the command structure and constraints. The commands use a fixed model and a separate temporary scene, save under a new name and restore the previous active scene. They never write an existing scene. |
+| Private import kit | ZIP of 71,656 bytes and 11 files. Checked CRC and every file’s bytes after packaging. SHA-256 `73d8b4e97ab0421795229910c89fa67ca5661649a69baf5d9702131bdac8c5c5`. Git stores only the source, excluding the ZIP and model. |
 
-Из каталога `samples/meadow-walk`: запустить `python3 -B -m unittest -v test_generate.py test_walkthrough.py test_unity_preview.py`, затем `python3 generate.py output` и `python3 -B unity/check_model_source.py output/meadow-walk.gltf`. В приватном ZIP модель уже готова.
+From `samples/meadow-walk`, run `python3 -B -m unittest -v test_generate.py test_walkthrough.py test_unity_preview.py`, then `python3 generate.py output` and `python3 -B unity/check_model_source.py output/meadow-walk.gltf`. The private ZIP already contains the model.
 
-На проверочной машине не было Unity Editor или C#-компилятора. **Не подтверждены** компиляция C#, создание prefab/сцены живым редактором, кнопки и движение камеры в Play Mode, изображение на физической видеокарте и FPS. Следующая проверка — выполнить четыре шага [инструкции](unity/README.md) в пустом локальном проекте. Снимки Blender выше не являются кадрами Unity; этот образец не подтверждает приёмку какого-либо другого проекта.
+The test machine lacked Unity Editor and a C# compiler. **Unverified** items include C# compilation, prefab and scene creation in the editor, buttons and camera movement in Play Mode, rendering on a physical GPU and FPS. Next, follow the four [guide](unity/README.md) steps in an empty local project. The images above came from Blender. This sample establishes no acceptance for other projects.
 
-## Критический обзор Unity-предпросмотра: исправления
+## Unity preview review and fixes
 
-Три независимых направления обзора: управление и импорт Unity, геометрия кадра и регрессии, путь установки из GitHub/личного ZIP. Сравнение с [версией до исправлений](https://github.com/rullina/assets/commit/f082f905f84a263648fed253bac3e1232fa6d2bd). Изменён только автономный образец Meadow Walk.
+Three independent reviews covered Unity controls and import, frame geometry and regressions, and setup from GitHub or the private ZIP. Compare the [version before fixes](https://github.com/rullina/assets/commit/f082f905f84a263648fed253bac3e1232fa6d2bd). Only the standalone Meadow Walk sample changed.
 
-| Проблема | Изменение и проверка |
+| Problem | Change and check |
 | --- | --- |
-| Кнопки зависели от событий OnGUI. В режиме **Input System Package (New)** такие события в Play Mode не приходят ([документация Unity](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/manual/UISupport.html#immediate-mode-gui)). | Мышь и клавиатура обрабатываются в Update; OnGUI только рисует кнопки и показывает фокус. Для New и Both выбирается новый backend, для старого Input Manager — старый. Для каждого из трёх наборов флагов отдельно проверен препроцессированный код: один источник и один диспетчер действий, включая стоянку после последнего вида. Это не физический клик в Play Mode. |
-| При фиксированном вертикальном угле 46° в окне 9:16 центры выбранных клумб уходили за горизонтальный край во всех трёх точках. | Камера сохраняет исходные 46° при 16:9 и увеличивает вертикальный угол примерно до 79,3° при 9:16 (минимальный горизонтальный угол 50°). Геометрическая проекция трёх центров из фактической модели теперь попадает в кадр с запасом. Проверены обе пропорции и возврат к широкой. Это проверка центров, не крон целиком и не скриншот Unity. |
-| Любой активный рендер-пайплайн, кроме Built-in, трактовался как URP, даже если пакет URP был лишь установлен. | Импортёр проверяет тип **активного** пайплайна и поддержку выбранного шейдера до записи файлов. Built-in и URP предусмотрены; HDRP и произвольные пайплайны отклоняются. Это проверка исходного условия, не испытание на HDRP-устройстве. |
-| Инструкция предполагала, что читатель уже получил ZIP с готовой моделью. В исходниках GitHub её нет. | [Инструкция](unity/README.md) различает два входа. Для исходников добавлен [сборщик](pack_unity_preview.py): одной командой создаёт тот же импортный ZIP и не заменяет существующий файл. Для готового ZIP дана команда проверки именно из его распакованного корня. |
+| Buttons depended on OnGUI events, unavailable in Play Mode with **Input System Package (New)** ([Unity documentation](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.17/manual/UISupport.html#immediate-mode-gui)). | Update handles mouse and keyboard. OnGUI only draws buttons and shows focus. New and Both use the new backend. The old Input Manager uses the legacy backend. Preprocessed code for each of the three flag combinations showed one input source and one action dispatcher, including while stopped after the last view. No physical Play Mode click was tested. |
+| At a fixed 46° vertical FOV in a 9:16 window, selected flower bed centers fell outside the horizontal frame at all three stops. | The camera retains 46° at 16:9 and increases vertical FOV to about 79.3° at 9:16 (50° minimum horizontal FOV). All three centers projected from the actual model now fit with room to spare. Checked both aspect ratios and the return to wide. This covers the centers only, excluding full tree crowns and Unity screenshots. |
+| Every active pipeline except Built-in was treated as URP, even when URP was only installed. | Before writing files, the importer checks the **active** pipeline type and shader support. It supports Built-in and URP and rejects HDRP and custom pipelines. The check covered the source condition without an HDRP device test. |
+| The instructions assumed a ZIP containing the model. The GitHub source omits that model. | The [guide](unity/README.md) now covers both starting points. From source, the [packager](pack_unity_preview.py) builds the same import ZIP in one command without overwriting an existing file. For a prepared ZIP, the check runs from its extracted root. |
 
-**Фактический результат.** На Python 3.12.16 прошли **19 из 19** тестов генератора, дорожки, контракта Unity и упаковки. В отдельной копии тест теперь обнаруживает намеренную замену продвижения камеры на постоянную первую точку; прежние проверки её пропускали. Две сборки в одной среде совпали побайтно. Комплект проверен штатным путём: сборка из исходников → распаковка → проверка модели из распакованного каталога → перенос папки и метафайла в пустую структуру Assets. Проверены CRC, имена и содержимое 11 записей. Итоговый ZIP: **73 284 байта**, SHA-256 `43152797bead9d4474140e38f8ae5245da7c91fc8aa327e320ddd6ebb831d705`. Модель не изменена: всё те же 68 сеток, 3010 треугольников, 9 PBR-материалов и один направленный свет.
+**Observed result.** Python 3.12.16 passed **19 of 19** generation, path, Unity contract and packaging tests. In a separate copy, a test now detected a deliberate change that held the camera at the first point instead of advancing. Previous checks missed it. Two builds in the same environment matched byte for byte. The standard check built from source, extracted the ZIP, verified the model from the extracted directory and copied the folder and metadata file into an empty Assets structure. It checked CRC, names and contents for all 11 entries. The resulting ZIP was **73,284 bytes** with SHA-256 `43152797bead9d4474140e38f8ae5245da7c91fc8aa327e320ddd6ebb831d705`. The model remained unchanged at 68 meshes, 3,010 triangles, 9 PBR materials and one directional light.
 
-Повторить из `samples/meadow-walk`:
+Repeat from `samples/meadow-walk`.
 ```sh
 python3 -B -m unittest -v test_generate.py test_walkthrough.py test_unity_preview.py test_pack_unity_preview.py
 python3 pack_unity_preview.py Meadow-Walk-Unity-Preview.zip
 ```
 
-**Не проверено:** на этой машине нет Unity Editor и C#-компилятора. Не подтверждены компиляция, вызовы двух пунктов меню, создание сцены редактором, мышь/клавиатура в Play Mode, фактическое изображение, GPU или FPS. Для ручной приёмки: в пустом Built-in либо URP проекте пройти четыре шага [инструкции](unity/README.md); проверить три кнопки и Replay мышью и клавишами после остановки, затем сменить Game View с 16:9 на 9:16 и обратно. Снимки Blender и численные результаты выше эту приёмку не заменяют. Никакой другой проект и его CI не использовались.
+**Unverified.** This machine lacked Unity Editor and a C# compiler. Compilation, both menu commands, editor scene creation, Play Mode mouse and keyboard input, actual visuals, GPU and FPS remain unconfirmed. For manual acceptance, follow the four [guide](unity/README.md) steps in an empty Built-in or URP project. Once the camera stops, test the three buttons and Replay with mouse and keyboard. Switch Game View from 16:9 to 9:16 and back. The Blender images and numerical checks above cannot establish manual acceptance. No other project or its CI was used.
