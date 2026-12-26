@@ -17,11 +17,13 @@ Make manual edits in a separate copy with the editor closed. Reopen it in 6000.3
 ## Before and after packaging
 
 1. Update and import a clean working copy. Keep the package declarations that compile.
-2. Run the [package check](../tools/check_physics_lab_packages.py) from the repository root. Use `py -3` on Windows or `python3` on Linux or macOS.
+2. Run the [package check](../tools/check_physics_lab_packages.py) from the repository root. Use `py -3` on Windows or `python3` on Linux or macOS. Replace the example paths with your project folder and ZIP.
 
    ```powershell
-   py -3 tools/check_physics_lab_packages.py "D:\РабочаяКопия\PhysicsLaboratory"
-   py -3 tools/check_physics_lab_packages.py "D:\Архивы\PhysicsLab.zip"
+   $workingCopy = "D:\РабочаяКопия\PhysicsLaboratory"
+   $archive = "D:\Архивы\PhysicsLab.zip"
+   py -3 tools/check_physics_lab_packages.py "$workingCopy"
+   py -3 tools/check_physics_lab_packages.py "$archive"
    ```
 
    The read-only check returns a nonzero exit code for an editor version mismatch or either missing module. It expects `PhysicsLaboratory/...` inside the ZIP. On failure, fix the working copy and repackage.
