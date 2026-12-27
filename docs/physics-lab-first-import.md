@@ -20,8 +20,8 @@ Make manual edits in a separate copy with the editor closed. Reopen it in 6000.3
 2. Run the [package check](../tools/check_physics_lab_packages.py) from the repository root. Use `py -3` on Windows or `python3` on Linux or macOS. Replace the example paths with your project folder and ZIP.
 
    ```powershell
-   $workingCopy = "D:\РабочаяКопия\PhysicsLaboratory"
-   $archive = "D:\Архивы\PhysicsLab.zip"
+   $workingCopy = "D:\WorkingCopy\PhysicsLaboratory"
+   $archive = "D:\Archives\PhysicsLab.zip"
    py -3 tools/check_physics_lab_packages.py "$workingCopy"
    py -3 tools/check_physics_lab_packages.py "$archive"
    ```
