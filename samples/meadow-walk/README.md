@@ -1,29 +1,29 @@
-# Meadow Walk · дневной сквер
+# Meadow Walk · A park in daylight
 
-Самостоятельный визуальный образец: светлая гравийная дорожка проходит через лужайку между тремя невысокими клумбами. У каждой свой небольшой ярус цветущих растений и дерево с гранёной кроной. Геометрия, цвета и планировка построены процедурно, без внешних изображений и моделей.
+In this standalone visual sample, a pale gravel path crosses a lawn between three low flower beds. Each has a small tier of flowering plants and a tree with a faceted crown. The generator creates the geometry, colors and layout without external images or models.
 
-Из этой папки выполните:
+Run the following commands from this directory.
 
 ```sh
 python3 generate.py output
 python3 -m unittest -v test_generate.py
 ```
 
-- `output/meadow-walk.gltf` — glTF 2.0 с буфером внутри файла. Путь, газон, деревья, растения и клумбы имеют собственные имена; 9 материалов PBR. Масштаб в метрах, Y вверх. Импортируйте файл средством импорта glTF 2.0 вашего редактора. Материалы не требуют текстур.
-- `output/meadow-walk.svg` — ортографическая иллюстрация на основе тех же треугольников. Её можно открыть в браузере без сети. Это превью формы и палитры, не кадр из Unity.
-- Дневной направленный источник задан расширением `KHR_lights_punctual`. Если просмотрщик игнорирует это расширение, используйте его собственное освещение. Тени и экспозиция зависят от просмотрщика.
+- `output/meadow-walk.gltf` uses glTF 2.0 with an embedded buffer. It names the path, lawn, trees, plants and flower beds and includes 9 PBR materials. Units are meters, with Y up. Use your editor’s glTF 2.0 importer. The materials need no textures.
+- `output/meadow-walk.svg` is an orthographic illustration of the same triangles. Open it offline in a browser to preview the shape and palette. Unity did not render it.
+- `KHR_lights_punctual` defines the directional daylight. Use your viewer’s lighting if it ignores this extension. Shadows and exposure depend on the viewer.
 
-Требования генератора — Python 3.8+ и стандартная библиотека. Выходные файлы в указанном каталоге перезаписываются. Образец не содержит игровых скриптов, коллайдеров, NavMesh и привязок к картам. [Происхождение](../../credits/meadow-walk.md).
+The generator requires Python 3.8+ and the standard library. It overwrites output files in the specified directory. The sample has no game scripts, colliders, NavMesh or map bindings. [Provenance](../../credits/meadow-walk.md).
 
-## Три вида с прогулочной дорожки
+## Three views from the path
 
 ```sh
 python3 -B -m unittest -v test_generate.py test_walkthrough.py
 blender -b --threads 4 --python-exit-code 1 --python walkthrough.py -- ./walk-output
 ```
 
-Команда Blender создаст glTF в `walk-output/source`, импортирует его в новую пустую сцену и сохранит три подписанных по порядку PNG и параметры в `walkthrough.json`. Файлы в указанном каталоге перезаписываются. Используйте отдельный запуск Blender с `-b`, а не интерактивную сцену, которую вы редактируете. Проверено на Blender 4.3.2 с CPU Cycles. Файлы кадров и JSON локальны, без сетевых сервисов. [Проверки, версии и ограничения — REPORT.md](REPORT.md).
+The Blender command generates glTF in `walk-output/source`, imports it into a new empty scene and saves three sequentially labeled PNGs and settings in `walkthrough.json`. It overwrites files in the specified directory. Start a separate Blender process with `-b` to protect any scene you are editing. Tested in Blender 4.3.2 with Cycles on CPU. Images and JSON stay local and require no network services. [Tests, versions and limits in REPORT.md](REPORT.md).
 
-## Просмотр в пустом Unity-проекте
+## Preview in an empty Unity project
 
-Для готового импортного ZIP — [четыре шага в Unity](unity/README.md). Если у вас только исходники GitHub, из этого каталога выполните `python3 pack_unity_preview.py Meadow-Walk-Unity-Preview.zip`: модель создастся локально. Пакеты glTFast и готовые игровые проекты не требуются. [Отчёт критического обзора и пределы проверки](REPORT.md#критический-обзор-unity-предпросмотра-исправления).
+For a prepared import ZIP, follow the [four Unity steps](unity/README.md). If you only have the GitHub source, run `python3 pack_unity_preview.py Meadow-Walk-Unity-Preview.zip` from this directory to generate the model locally. You need neither glTFast nor an existing game project. [Review findings and verification limits](REPORT.md#unity-preview-review-and-fixes).

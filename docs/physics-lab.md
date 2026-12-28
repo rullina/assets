@@ -21,11 +21,11 @@ Simple hands and weapons suffice for lab tests. Reuse suitable Godot assets when
 
 Compare the shot transient, room reflections, mechanical layer and separate responses from bodies, armor, floors and glass.
 
-## Стенд v0.2
+## Test rig v0.2
 
-В Unity-проекте собраны площадка на WheelCollider, стенд попаданий и ragdoll, стеклянная панель с режимами RayFire 2 и штатной физики Unity, а также каталог из 65 сцен. Для сравнения нагрузки модули можно выгружать по одному. Модель рук с пистолетом взята из Godot-версии по CC BY 4.0, сведения об авторе и источнике лежат в архиве.
+The Unity project includes a WheelCollider driving area, an impact and ragdoll rig, a glass panel with RayFire 2 and native Unity physics modes, and a catalog of 65 scenes. Unload modules individually to compare load. The hands and pistol model comes from the Godot version under CC BY 4.0. The archive credits the author and source.
 
-Проверены архив, ссылки 66 сцен сборки, синтаксис C# и соответствие вызовов RayFire исходникам поставленного пакета. Play Mode предстоит проверить в Unity Editor. [Архив проекта](https://github.com/rullina/assets/blob/01ecd8a4e5186e8d22ec52ce9b85e577e33271c6/Kvartal01-PhysicsLab-v0.2.zip)
+Checks covered the archive, references for all 66 build scenes, C# syntax and RayFire calls against the bundled package source. Play Mode still needs testing in Unity Editor. [Project archive](https://github.com/rullina/assets/blob/01ecd8a4e5186e8d22ec52ce9b85e577e33271c6/Kvartal01-PhysicsLab-v0.2.zip)
 
 ## First import of v0.3 in Unity 6000.3.30f1
 

@@ -17,14 +17,16 @@ Make manual edits in a separate copy with the editor closed. Reopen it in 6000.3
 ## Before and after packaging
 
 1. Update and import a clean working copy. Keep the package declarations that compile.
-2. Run the [package check](../tools/check_physics_lab_packages.py) from the repository root. Use `py -3` on Windows or `python3` on Linux or macOS.
+2. Run the [package check](../tools/check_physics_lab_packages.py) from the repository root. Use `py -3` on Windows or `python3` on Linux or macOS. Replace the example paths with your project folder and ZIP.
 
    ```powershell
-   py -3 tools/check_physics_lab_packages.py "D:\РабочаяКопия\PhysicsLaboratory"
-   py -3 tools/check_physics_lab_packages.py "D:\Архивы\PhysicsLab.zip"
+   $workingCopy = "D:\WorkingCopy\PhysicsLaboratory"
+   $archive = "D:\Archives\PhysicsLab.zip"
+   py -3 tools/check_physics_lab_packages.py "$workingCopy"
+   py -3 tools/check_physics_lab_packages.py "$archive"
    ```
 
    The read-only check returns a nonzero exit code for an editor version mismatch or either missing module. It expects `PhysicsLaboratory/...` inside the ZIP. On failure, fix the working copy and repackage.
 3. Extract the final ZIP into another fresh folder. Open it in the specified editor. Record the Unity version, ZIP SHA-256 and Console outcome. A manifest check alone cannot verify live import, compilation or Win64 launch.
 
-В наблюдаемом запуске после исправления Image Conversion и старых имён проект дошёл до следующего этапа, где шесть ошибок CS1069 указали на отсутствующий Physics 2D. После добавления модуля в manifest и замены устаревшего значения Animator локальная копия в Windows завершила компиляцию и первый импорт в 6000.3.30f1, выйдя из Safe Mode. Это подтверждает запуск редактора для исправленной рабочей копии, но не Play, Win64 или импорт опубликованного ZIP без правок.
+In the observed run, fixing Image Conversion and obsolete names exposed six CS1069 errors for missing Physics 2D. After adding the module to the manifest and replacing the obsolete Animator value, the local Windows copy compiled, completed its first import in 6000.3.30f1 and left Safe Mode. This verifies Editor startup for the patched copy only. Play, Win64 and import of the unmodified published ZIP remain unverified.

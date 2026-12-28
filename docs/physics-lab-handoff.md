@@ -2,11 +2,11 @@
 
 Before packaging or when the first launch fails, see the [PhysicsLab guide and package check](physics-lab-first-import.md).
 
-## Решение на 18 декабря 2026
+## Decision on 18 December 2026
 
-Для всего Unity-направления берём **6000.3.30f1**, **URP 17.3.0** и **Input System 1.14.2**. Владелец попросил опираться на версию, на которой уже сделано больше всего работы. Эта версия закреплена в `rullina/kvartal01` и для `unity/Kvartal01`, и для `tools/unity203/Unity`. Кабинет 203 и коридор на ней прошли ручную приёмку Win64. Каркас основного Unity-порта добавлен с той же версией в PR #52. Unity 6.3 LTS поддерживается до декабря 2027. [Версия в main](https://github.com/rullina/kvartal01/blob/8ac6ec939015fc5884a1154f5fe3946f97b9574f/unity/Kvartal01/ProjectSettings/ProjectVersion.txt) · [Кабинет 203](https://github.com/rullina/kvartal01/pull/6) · [Каркас Unity](https://github.com/rullina/kvartal01/pull/52) · [Редактор Unity](https://unity.com/releases/editor/whats-new/6000.3.30f1)
+Use Unity **6000.3.30f1**, **URP 17.3.0** and **Input System 1.14.2** across Unity projects. The owner chose the version with the most existing work. In `rullina/kvartal01`, both `unity/Kvartal01` and `tools/unity203/Unity` pin it. Room 203 and the corridor passed manual Win64 acceptance on this version. PR #52 added the main port skeleton on the same version. Unity 6.3 LTS support runs through December 2027. [Version on main](https://github.com/rullina/kvartal01/blob/8ac6ec939015fc5884a1154f5fe3946f97b9574f/unity/Kvartal01/ProjectSettings/ProjectVersion.txt) · [Room 203](https://github.com/rullina/kvartal01/pull/6) · [Unity skeleton](https://github.com/rullina/kvartal01/pull/52) · [Unity Editor](https://unity.com/releases/editor/whats-new/6000.3.30f1)
 
-Текущая игра и её Windows-экспорт идут на **Godot 4.6.2**. Godot — эталон для переноса, работа над полигоном идёт в Unity. Основной хэндофф проекта содержит историю переноса, состояние модулей и правила работы с репозиторием. [Хэндофф проекта](https://github.com/rullina/kvartal01/blob/main/docs/HANDOFF.md) · [Версия в CI](https://github.com/rullina/kvartal01/blob/8ac6ec939015fc5884a1154f5fe3946f97b9574f/.github/actions/setup-godot/action.yml)
+On that date, the game and Windows export used **Godot 4.6.2**. Godot served as the migration reference and Unity hosted the test rig. See the main project handoff for migration history, module status and repository rules. [Project handoff](https://github.com/rullina/kvartal01/blob/main/docs/HANDOFF.md) · [CI version](https://github.com/rullina/kvartal01/blob/8ac6ec939015fc5884a1154f5fe3946f97b9574f/.github/actions/setup-godot/action.yml)
 
 ## Current artifact
 
@@ -20,7 +20,7 @@ Open **PhysicsLaboratory** in Unity Hub, then **Impact Lab → Open Stand → Pl
 
 ## Verification and next steps
 
-Проверены целостность ZIP, 66 ссылок на сцены, 1 593 уникальных GUID, ссылки на ассеты, синтаксис 13 файлов C#, версия редактора и совпадение вызовов RayFire с источником пакета. В облаке нет Unity Editor. Импорт в редакторе, Play Mode и замеры FPS на Windows остаются открытыми.
+Checks covered ZIP integrity, 66 scene references, 1,593 unique GUIDs, asset references, syntax in 13 C# files, the editor version and RayFire calls against the package source. The cloud environment lacked Unity Editor. Editor import, Play Mode and Windows FPS measurements remained open.
 
 For the first PC run in Unity 6000.3.30f1:
 
@@ -35,4 +35,4 @@ This game is for personal use. Assume unlimited budget and asset access for desi
 
 Use Max Payne 3 for body weight, Battlefield for distance and materials, Call of Duty for responsiveness and Bodycam for subtle camera inertia. Compare distant audio in Battlefield 1, nearby shots in Insurgency: Sandstorm and weapon mechanics in Metro Exodus. See [asset and sound references](https://github.com/rullina/assets/blob/main/docs/physics-lab.md).
 
-Первоначальный список покупок Unity Asset Store собран в чате. Добавление в Favorites осталось открытым из-за недоступной вкладки Atlas. В исходной подборке есть отдельный пакет Gore Simulator 2. В полигоне установлен Gore Simulator v1.8.7.
+The initial Unity Asset Store shopping list was compiled in chat. Adding items to Favorites remained pending because the Atlas tab was unavailable. The shortlist includes Gore Simulator 2 as a separate package. The lab uses Gore Simulator v1.8.7.

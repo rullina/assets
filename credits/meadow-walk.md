@@ -1,3 +1,3 @@
 # Meadow Walk
 
-Источник: генератор `samples/meadow-walk/generate.py` репозитория `rullina/assets`, версия 1. Для этого образца процедурно построены все формы, планировка, палитра и превью. Внешних моделей, фотографий, текстур и шрифтов в файле glTF нет. Сторонних атрибуций для образца не требуется. Права и условия использования самого проекта этой записью не меняются.
+Version 1 of `samples/meadow-walk/generate.py` in `rullina/assets` created all shapes, the layout, palette and preview specifically for this sample. The glTF file contains no external models, photos, textures or fonts. The sample requires no third-party attribution. This entry leaves the project’s rights and terms of use unchanged.

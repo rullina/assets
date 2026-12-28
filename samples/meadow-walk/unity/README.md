@@ -1,38 +1,38 @@
-# Meadow Walk: прогулка по скверу в Unity
+# Meadow Walk in Unity
 
-Образец для пустого 3D-проекта **Unity 6000.3.30f1**, Built-in или URP. Это прогулка камеры по скверу, не готовый EXE. HDRP не поддерживается. Редактор открывает ваш пустой проект, а не ZIP.
+Use an empty 3D project in **Unity 6000.3.30f1** with Built-in or URP. This sample provides a camera tour through a park. It includes no standalone EXE and lacks HDRP support. Open your empty project in the editor. Extract the ZIP separately.
 
-**Если у вас `Meadow-Walk-Unity-Preview.zip`:** распакуйте его и перейдите к шагу 1. В корне должны быть `README.md`, `Assets` и `check_model_source.py`. Внутри `Assets/MeadowWalk` уже лежат модель и скрипты. Для запуска в Unity не нужны Python, glTFast или дополнительные текстуры.
+**With `Meadow-Walk-Unity-Preview.zip`**, extract it and proceed to step 1. Look for `README.md`, `Assets` and `check_model_source.py` at the root. The model and scripts are already in `Assets/MeadowWalk`. Unity needs no Python, glTFast or extra textures to run the sample.
 
-**Если вы скачали исходники с GitHub:** в архиве исходников готовой модели нет. Возьмите [ветку с образцом](https://github.com/rullina/assets/tree/unity/neutral-courtyard-visual/samples/meadow-walk) и перейдите в каталог `samples/meadow-walk`. Создайте импортный ZIP (Python 3.8+ и стандартная библиотека):
+**With GitHub source**, generate the missing model. Get the [sample branch](https://github.com/rullina/assets/tree/unity/neutral-courtyard-visual/samples/meadow-walk) and open `samples/meadow-walk`. Build the import ZIP with Python 3.8+ and the standard library.
 
 ```sh
 python3 pack_unity_preview.py Meadow-Walk-Unity-Preview.zip
 ```
 
-В Windows вместо `python3` используйте `py -3`. Команда не заменяет существующий ZIP: при повторной сборке укажите новое имя. Распакуйте созданный архив, затем продолжайте ниже.
+On Windows, replace `python3` with `py -3`. The command refuses to overwrite a ZIP. Choose a new name for each build. Extract the archive before continuing.
 
-## От архива до прогулки
+## From archive to tour
 
-1. Создайте **пустой** 3D-проект. Скопируйте папку `MeadowWalk` и соседний файл `MeadowWalk.meta` из `Assets` распакованного архива в `Assets` проекта. **Не заменяйте** весь каталог проекта. Если `Assets/MeadowWalk` уже существует, используйте новый пустой проект. Убедитесь, что путь к модели — `<проект>/Assets/MeadowWalk/meadow-walk.gltf`, а не `<проект>/Assets/Assets/…`. Дождитесь окончания импорта и компиляции.
-2. Выберите **Tools → Meadow Walk → Import Bundled Meadow Walk Model**. Заранее выделять glTF не требуется. Импортёр создаёт новую папку `Assets/MeadowWalkImported`, сохраняет в неё `MeadowWalk.prefab` и `Geometry.asset` и выделяет prefab в окне **Project**. Повторный запуск не перезаписывает существующие ресурсы.
-3. Оставив этот корневой prefab выделенным в **Project**, выберите **Tools → Meadow Walk → Create Preview Scene from Selected Prefab**. Команда выделит новую сцену `Assets/MeadowWalkPreview.unity` (или с числовым суффиксом), не заменяя текущую сцену. Если пункт недоступен, выйдите из Play Mode и Prefab Mode и выберите корневой prefab в исходной папке импорта, а не объект в **Hierarchy**, файл glTF или вложенную сетку.
-4. Дважды щёлкните выделенную новую сцену. Нажмите **Play** и перейдите на вкладку **Game**. Прогулка занимает 16 секунд и заканчивается на последнем виде. **Arrival**, **Flower bed** и **Last garden** плавно переводят камеру к выбранной точке, **Replay** начинает маршрут заново. Для завершения выйдите из Play Mode.
+1. Create an **empty** 3D project. Copy the `MeadowWalk` folder and adjacent `MeadowWalk.meta` from the extracted `Assets` directory into the project’s `Assets`. **Never replace the whole project directory.** If `Assets/MeadowWalk` exists, use a new empty project. Verify the model is at `<project>/Assets/MeadowWalk/meadow-walk.gltf`. Avoid nesting it under `<project>/Assets/Assets/…`. Wait for import and compilation to finish.
+2. Select **Tools → Meadow Walk → Import Bundled Meadow Walk Model**. You can leave the glTF unselected. The importer creates `Assets/MeadowWalkImported`, saves `MeadowWalk.prefab` and `Geometry.asset` there and selects the prefab in **Project**. Rerunning preserves existing assets.
+3. With this root prefab still selected in **Project**, choose **Tools → Meadow Walk → Create Preview Scene from Selected Prefab**. The command selects the new `Assets/MeadowWalkPreview.unity` scene (possibly with a numeric suffix) and leaves the current scene intact. If unavailable, exit Play Mode and Prefab Mode and select the root prefab in its original import folder. A **Hierarchy** object, glTF file or nested mesh will not work.
+4. Double-click the selected new scene. Press **Play** and open the **Game** tab. The tour lasts 16 seconds and stops at the last view. **Arrival**, **Flower bed** and **Last garden** move the camera smoothly to the selected point. **Replay** restarts the tour. Exit Play Mode to finish.
 
-В окне Game можно использовать мышь или клавиатуру: **1/2/3** — три вида, **R** — повтор. **Tab** или **←/→** переводят фокус между кнопками, **Enter/Пробел** активируют выбранную. Свободного перемещения с WASD и физики ходьбы нет. В узком окне композиция отличается: края клумб и крон могут оказаться за границами кадра.
+Use the mouse or keyboard in Game view. Press **1/2/3** for the three views or **R** to replay. **Tab** or **←/→** move focus between buttons. **Enter** or **Space** activates the selected button. The tour has no free WASD movement or walking physics. A narrow window can crop the edges of flower beds and tree crowns.
 
-## Если модель не импортируется
+## If the model fails to import
 
-Встроенная команда читает только комплектный glTF с SHA-256 `33e4e5d6ec7a2e7653b6a74c7f20c6c9a0492c0e14159d26a278746f8de82b96`. Весь буфер находится внутри файла: отдельный `.bin` не нужен. При ошибке пути или хеша не переименовывайте другой glTF: верните неизменённый файл из ZIP в точный каталог из шага 1.
+The built-in command accepts only the bundled glTF with SHA-256 `33e4e5d6ec7a2e7653b6a74c7f20c6c9a0492c0e14159d26a278746f8de82b96`. The embedded buffer needs no separate `.bin`. For a path or hash error, restore the unmodified file from the ZIP to the exact location in step 1. Never rename a different glTF to match.
 
-Необязательная проверка **из корня распакованного импортного ZIP**:
+Optionally run this check **from the root of the extracted import ZIP**.
 
 ```sh
 python3 -B check_model_source.py Assets/MeadowWalk/meadow-walk.gltf
 ```
 
-В Windows: `py -3 -B check_model_source.py Assets/MeadowWalk/meadow-walk.gltf`. Скрипт проверяет закреплённый файл: 68 сеток, 3010 треугольников, 9 PBR-материалов и направленный свет. Он не запускает Unity.
+On Windows, run `py -3 -B check_model_source.py Assets/MeadowWalk/meadow-walk.gltf`. The script checks the pinned file for 68 meshes, 3,010 triangles, 9 PBR materials and a directional light. It does not launch Unity.
 
-## Что проверено
+## Verification scope
 
-[Отчёт и команды для исходников](https://github.com/rullina/assets/blob/unity/neutral-courtyard-visual/samples/meadow-walk/REPORT.md) отделяют проверку данных, структуры пакета и численную проверку маршрута от запуска в редакторе. [Три опубликованных вида](https://github.com/rullina/assets/blob/618bec946bec7f1fbf57b8866114328137ab675d/samples/meadow-walk/REPORT.md) получены в Blender, а не в Unity. Проверка Python не подтверждает компиляцию C#, работу мыши/клавиатуры в Play Mode, качество реального рендера или FPS.
+[Report and source commands](https://github.com/rullina/assets/blob/unity/neutral-courtyard-visual/samples/meadow-walk/REPORT.md) distinguish data, package structure and numerical route checks from editor execution. Blender rendered the [three published views](https://github.com/rullina/assets/blob/618bec946bec7f1fbf57b8866114328137ab675d/samples/meadow-walk/REPORT.md). Python checks cannot confirm C# compilation, Play Mode mouse or keyboard input, actual render quality or FPS.
