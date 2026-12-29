@@ -8,7 +8,7 @@ Use [rullina/kvartal01](https://github.com/rullina/kvartal01) for the game and [
 
 Use **Astra High** as the [recommended coordinator configuration](../AGENTS.md#handoffs). In every worker prompt and handoff, explicitly recommend a model and effort for the remaining work.
 
-Follow the [delegation rule](../AGENTS.md#assigned-work) from assignment, even before launch or a `ВЗЯЛ` claim. If blocked, notify the owner and wait for a reassignment decision. Continue independent stages.
+Follow the [delegation rule](../AGENTS.md#assigned-work) from assignment. If blocked, notify the owner and wait for a reassignment decision. Continue independent stages.
 
 ## Deliverable
 
@@ -33,7 +33,7 @@ From scratch, prepare all prompts and mark D2, F1 and F2 as waiting on dependenc
 
 ### A1–A3 · Coordinator 00, in order
 
-1. **A1. Verify the starting point.** Read `AGENTS.md`, the handoff and the owner’s direction in #118. Check Design for wishes and constraints and Atlas for verified states. Check current `main`, open PRs, their SHAs and build logs. Start with shared Win64 build #132. Identify which parts of #130, #133, #135 and #136 it includes and which remain on separate branches. [Handoff](https://github.com/rullina/kvartal01/blob/main/docs/HANDOFF.md) · [P0 tasks](https://github.com/rullina/kvartal01/issues/118) · [Atlas](https://github.com/rullina/kvartal01/blob/main/docs/map/kvartal01-map.html) · [Design](https://github.com/rullina/kvartal01/blob/main/docs/map/ideas.md) · [Win64 base](https://github.com/rullina/kvartal01/pull/132)
+1. **A1. Verify the starting point.** Read `AGENTS.md`, the handoff and the owner’s direction in #118. Use the relevant design decisions and verify implementation against the build. Check current `main`, open PRs, their SHAs and build logs. Start with shared Win64 build #132. Identify which parts of #130, #133, #135 and #136 it includes and which remain on separate branches. [Handoff](https://github.com/rullina/kvartal01/blob/main/docs/HANDOFF.md) · [P0 tasks](https://github.com/rullina/kvartal01/issues/118) · [Design](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md) · [Win64 base](https://github.com/rullina/kvartal01/pull/132)
 2. **A2. Select bases and agree on interfaces.** Give each worker a branch and exact starting SHA. For the integrator, specify the order of integration and who owns the shared scene, `EditorBuildSettings`, manifest, layers and shared layout. Cite project code for who transfers control between walking and driving, which hit signal triggers effects, how to connect audio and who resets the scene. Reuse suitable contracts.
 3. **A3. Assign work.** List worker numbers, dependencies and acceptance criteria in a launch table. Below it, give each worker a self-contained prompt ready to forward. Assign separate working branches and files for parallel tasks. Assemble the shared scene at F1.
 
@@ -64,7 +64,7 @@ For implementation and acceptance:
 - Link the [game](https://github.com/rullina/kvartal01), [project rules](https://github.com/rullina/kvartal01/blob/main/AGENTS.md) and relevant materials.
 - Give one testable task per prompt. Include worker number, ID, base SHA, branch, dependencies, working directories, shared interfaces, deliverable and verification method. Use separate game branches and PRs per `AGENTS.md`. The integrator owns the shared scenario. Reconcile board entries with actual reports.
 - Ask what actually ran. Require a PR or commit link, brief change list, versions, launch command, results, frames or log, integration instructions and any exact blocker. Follow owner rules for build publication and asset transfer.
-- Accept only visible results on the required revision. If integration fails, isolate the failing interface and retest. Show outstanding checks in the report and Atlas. For F2, distinguish automated software rendering from a manual run on the owner’s GPU.
+- Accept only visible results on the required revision. If integration fails, isolate the failing interface and retest. Identify outstanding checks. For F2, distinguish automated software rendering from a manual run on the owner’s GPU.
 - After each report, update task status and list newly available stages. After F2, give the ZIP link, build SHA, short verification route and results for each step.
 
 ## First reply to the owner
@@ -78,9 +78,8 @@ On resumption, give the base, remaining work and checks. For a fresh start:
 
 ## Milestones after F2
 
-The current sequence is stable F1, entry to and exit from the School, adult test NPCs, Niva damage integration and a shared Win64 run. Exclude evacuation, Yarik’s announcement and scripted police arrival from the sandbox. Process decisions L-23 and L-24 still await confirmation.
+The current sequence is stable F1, entry to and exit from the School, adult test NPCs, Niva damage integration and a shared Win64 run. Exclude evacuation, Yarik’s announcement and scripted police arrival from the sandbox. Process decision L-23 still awaits confirmation.
 
 - Use one integrator, one `unity/mN-<topic>` branch and one integration PR per milestone. Keep `main` playable.
 - Helpers handle only isolated assets or sound, without their own scenes.
 - Explore assets in a creator demo or isolated rig. Verify the milestone in the shared scene.
-- Update Atlas, Design and `ROADMAP.md` from the milestone results.

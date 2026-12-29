@@ -35,4 +35,4 @@ This game is for personal use. Assume unlimited budget and asset access for desi
 
 Use Max Payne 3 for body weight, Battlefield for distance and materials, Call of Duty for responsiveness and Bodycam for subtle camera inertia. Compare distant audio in Battlefield 1, nearby shots in Insurgency: Sandstorm and weapon mechanics in Metro Exodus. See [asset and sound references](https://github.com/rullina/assets/blob/main/docs/physics-lab.md).
 
-The initial Unity Asset Store shopping list was compiled in chat. Adding items to Favorites remained pending because the Atlas tab was unavailable. The shortlist includes Gore Simulator 2 as a separate package. The lab uses Gore Simulator v1.8.7.
+The initial Unity Asset Store shopping list was compiled in chat. Adding items to Favorites remained pending. The shortlist includes Gore Simulator 2 as a separate package. The lab uses Gore Simulator v1.8.7.
