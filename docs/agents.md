@@ -4,11 +4,9 @@
 
 ## Delivery
 
-Bundle each delivery in one ZIP, even a single file. Include reports, measurements, and patches. Upload to GitHub Releases in `rullina/assets`, verify download, and share one link with its SHA-256. For teams record both in the agreed journal, issue, or release notes accessible to the lead. If upload is unavailable, attach the ZIP in chat with hash and reason for manual transfer.
+Bundle each delivery in one ZIP, even a single file. Include reports, measurements, and patches. Upload to GitHub Releases in `rullina/assets`, verify download, and share one link with its SHA-256. For team deliveries, give the lead the link and hash. If upload is unavailable, attach the ZIP in chat with hash and reason for manual transfer.
 
 ## Assignments
-
-Prompts, issues, handoffs, archives and copyable blocks may name only the previous worker; in a transfer the agent field identifies the sender. Omit the next name, placeholders and name request: the recipient asks in their own chat.
 
 Specify recommended model and effort in every assignment and handoff, including the continuation prompt. Reassess by remaining work, including older handoffs without recommendations.
 
@@ -19,7 +17,7 @@ Specify recommended model and effort in every assignment and handoff, including 
 
 ## Skill routes
 
-- Bug, regression, unexpected test failure: [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md).
-- Failing PR checks, not green runs: [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md).
-- Repeatable browser workflow not covered by existing tests: [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md).
-- Resume one task in another chat, on request: [task-handoff](../.agents/skills/task-handoff/SKILL.md). Drafting opens no chat.
+- Reproduce a failure, identify the cause and retest the fix. For unresolved causes use `systematic-debugging` once with the evidence already collected.
+- For a failed PR use `gh-fix-ci` or the integration to isolate the failed job on the current head. Redact logs. Apply only explicitly approved fixes. Missing or pending checks leave CI unverified.
+- Reuse a matching browser test or use `playwright` with an isolated desktop profile.
+- For one requested chat transfer use [task-handoff](../.agents/skills/task-handoff/SKILL.md). A draft neither sends a message nor opens a chat. Do not duplicate a current handoff.
