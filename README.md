@@ -8,11 +8,11 @@ Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to continue one task in
 
 - **Demo assets.** Check what the project already has, which candidates remain and what to compare. [Shortlist](credits/asset-wishlist.md) · [Finalists after manual M4 acceptance](credits/asset-wishlist.md#finalists-after-manual-m4-acceptance)
 - **Physics Lab.** Find the v0.3 archive, test results and first Unity launch instructions. [Lab and builds](docs/physics-lab-handoff.md) · [Import status](https://github.com/rullina/assets/issues/2)
-- **Demo coordination.** See the [master prompt](docs/demo-coordinator-prompt.md) for roles, dependencies and Win64 build criteria.
+- **Demo verification.** See the [Win64 checks](docs/demo-checks.md) for the shared scene, Niva, controls, sound and reset.
 
 ## Related projects
 
-- **Kvartal 01.** [Design decisions](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md) and [game milestones](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md).
+- **Kvartal 01.** [Design decisions](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md).
 - **Tavda Atlas** tracks terrain geometry, sources and checks by cell. Its own Design tab records terrain decisions. [Open Tavda Atlas](https://github.com/rullina/map/blob/main/README.md#open-atlas)
 
 Connect each asset to the task that needs it. For example, W-03 describes progressive damage to the Niva. In `assets`, track body and glass alternatives and the conditions for comparing them. Link in-game test results to the tested revision. [W-03](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md#w-03--progressive-vehicle-damage) · [Niva candidates](credits/asset-wishlist.md#niva-damage)

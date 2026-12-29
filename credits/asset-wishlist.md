@@ -1,6 +1,6 @@
 # Kvartal 01 asset shortlist
 
-[Assets home](../README.md) · [Roadmap](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md) · [Current Game Design](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md)
+[Assets home](../README.md) · [Current Game Design](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md)
 
 These working notes cover previous finds and possible experiments. Names, versions and test order reflect a particular demo. Start each new search with what the player should feel. [Asset selection rules](../AGENTS.md#asset-selection)
 
@@ -106,9 +106,9 @@ Catalog entries are candidates for comparison. Before integrating a paid item, r
 
 ## Assets for the open sandbox
 
-See the [rullina/kvartal01 roadmap](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md) for current milestones.
+Use the [game design](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md) and the [Win64 checks](../docs/demo-checks.md) to compare candidates.
 
-| Milestone | Needs | Starting point |
+| Area | Needs | Starting point |
 | --- | --- | --- |
 | **M0 · Stable F1** | Fall-to-stand transition and courtyard replay. | F1 rig and scene. |
 | **M1 · Courtyard and “School”** | Unrestricted entry, accessible interior and a route for the Niva. | Current courtyard, Room 203, catalog #97 and standard materials. |

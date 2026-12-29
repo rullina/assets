@@ -12,7 +12,7 @@ Use concise English for internal work, research, searches, tools, agents, prompt
 
 Keep local names, addresses and terms verbatim, including in searches and GitHub. Never translate or transliterate them. Preserve quotes, commands, paths, identifiers, machine values and localization. Keep permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules intact. Preserve dialogue, subtitles, UI, player-facing and third-party material unless explicitly targeted.
 
-Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or revising rules, skills, prompts or long docs, at most once per task.
+Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or revising rules, skills, prompts or long docs, reusing the current guidance.
 
 ## Website access
 
@@ -22,7 +22,7 @@ If blocked, promptly report the page, symptoms, attempts, known cause or uncerta
 
 ## Delivery
 
-Before delivering files follow [Delivery](docs/agents.md#delivery): one ZIP, released in `rullina/assets`, download verified, SHA-256 shared.
+For requested file transfers use [one ZIP, verified download and SHA-256](docs/agents.md#delivery).
 
 ## Desktop only
 
@@ -50,7 +50,7 @@ For an actual selection use [asset-search](.agents/skills/asset-search/SKILL.md)
 
 ## Handoffs
 
-Every assignment and handoff, continuation prompts included, gives model and effort. Follow [Assignments](docs/agents.md#assignments).
+For unfinished work reuse a current brief. Give [model guidance](docs/agents.md#assignments) when the owner asks or the remaining work requires a specific capability.
 
 ## Pull requests
 
@@ -58,4 +58,4 @@ Writers may merge without reconfirmation when CI passes on the latest commit, ta
 
 ## Code navigation and chat handoff
 
-Use direct search for simple lookups. When worthwhile, [run on demand](.agents/NAV.md) Serena for exact references or Graphify for module dependencies. At risk of context loss or a major transition, follow the same guide to draft a handoff and offer a switch. Moving requires explicit owner approval.
+Search text directly. Use [Serena for references or Graphify for dependencies](.agents/NAV.md) when useful. On request, at risk of losing unfinished work or at a major transition, offer [one continuation](.agents/skills/task-handoff/SKILL.md). Continue here until the owner explicitly approves a switch.
