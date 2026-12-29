@@ -6,19 +6,15 @@ Assets, test rigs, and experimental builds for Kvartal 01. Desktop targets do no
 
 **Mode EN**
 
-Accept any input language. Use natural Russian for the owner, including questions, approvals, updates, reports, HTML and infographic labels or captions, even in Git. Avoid duplicate translations.
+Any input language. Use natural Russian without duplicate translations for all owner communication, including approvals, reports, HTML and infographic captions, even in Git. Use concise English for internal work, including research, tools, prompts, handoffs, docs, code comments, Git and GitHub.
 
-Use concise English for internal work, research, searches, tools, agents, prompts, skills, handoffs, docs, code comments and GitHub writing.
+Keep local names, addresses and terms verbatim even in searches, maps and GitHub. Preserve quotes, commands, paths, identifiers, data and localization. Retain authority, conditions, exceptions, values, evidence, uncertainty, checks and stop rules. Protect dialogue, subtitles, UI, player-facing and third-party material unless targeted.
 
-Keep local names, addresses and terms verbatim, including in searches and GitHub. Never translate or transliterate them. Preserve quotes, commands, paths, identifiers, machine values and localization. Keep permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules intact. Preserve dialogue, subtitles, UI, player-facing and third-party material unless explicitly targeted.
-
-Use [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) for rules, skills, prompts and long documents. Reuse current guidance.
+For writing standards or consequential rewrites use the [writing skill](.agents/skills/ai-optimized-english/SKILL.md).
 
 ## Website access
 
-On a failed source, verify URL, content and error or HTTP status. Distinguish DNS, TLS, timeout, outage, rate limits, sign-in, registration and network restrictions. Compare authorized sessions and, if permitted, routes with and without VPN or proxy. Respect retry delays. Retry safely after meaningful changes. Never bypass controls or blindly resubmit. Network changes and new accounts require permission.
-
-If blocked, promptly report the page, symptoms, attempts, known cause or uncertainty and impact. Request only the needed action (sign-in, registration, CAPTCHA or network switch). Continue independent work with other reliable sources. Recheck the original after the fix. Claim access only on verified content.
+Verify actual content. On failure follow the [access checks](.agents/access.md) before dropping a source. Never bypass controls. Network changes and new accounts require permission.
 
 ## Delivery
 
@@ -30,17 +26,15 @@ Build and test games, apps, sites and HTML reports on desktop with keyboard, mou
 
 ## Skills
 
-Prefer the repository copy when a skill name repeats. Reuse checks for the same revision and conditions. Use permitted alternatives if unavailable. For bugs, regressions, unexpected test failures, failed CI, repeatable browser work or requested chat transfers follow [skill routes](docs/agents.md#skill-routes).
+Prefer the repository copy when a skill name repeats. Reuse checks for the same revision and conditions. Use permitted alternatives if unavailable. For unresolved failures, failed CI or repeatable browser work follow [skill routes](docs/agents.md#skill-routes).
 
 ## Assigned work
 
-Work alone unless the owner explicitly requests subagents for this task in this chat. Prior prompts, files, issues and handoffs grant no permission. If authorized, keep the current model unless specified.
-
-Never duplicate or take over assigned work, even in part, without explicit owner approval for that task. Urgency, delay and simplicity change nothing. Report blockers, await reassignment and continue independent work.
+Work alone unless the owner explicitly requests subagents for this task in this chat. Use the current model unless specified. Never duplicate or take over assigned work, even partly or before a claim, without explicit owner approval. Report blockers and continue independent work.
 
 ## Tools
 
-Use suitable integrations within granted access. If useful, suggest connecting a new MCP server by name, step and benefit.
+Use authorized integrations. Suggest new MCP servers only for a specific benefit.
 
 ## Asset selection
 
